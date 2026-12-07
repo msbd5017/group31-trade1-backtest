@@ -1,0 +1,51 @@
+Running Mocha tests
+
+
+  DigestRegistry
+    manifest digest: 8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692
+    register gas: 93962
+    [32m✔[39m registers the committed manifest digest and exposes the entry
+    [32m✔[39m registers the same digest already committed by the calldata anchor
+    [32m✔[39m emits DigestRegistered with the sender and label
+    [32m✔[39m rejects a zero digest
+    [32m✔[39m rejects a duplicate registration
+    [32m✔[39m keeps distinct digests independent
+
+  Merkle append: local EDR only
+    [32m✔[39m independently recomputes the actual v1 and synthetic 64-leaf v2 roots/proofs
+    [32m✔[39m appends v1 then synthetic v2 to the SAME registry, preserves v1 and verifies both complete proof sets (90ms)
+    [32m✔[39m REQUIRED: appends actual v1 and ACTUAL published semantic v2 to the SAME local registry and verifies 64 external proofs each (15210ms)
+    [32m✔[39m rejects zero roots and invalid counts on the local contract
+
+  Full offline semantic producer-package preview
+    [32m✔[39m pins the CURRENT canonical repo policy, validates 325 files/5 directories, and never authorizes registration (223ms)
+    [32m✔[39m rejects altered/noncanonical policies, records, CSVs, missing proofs, both sidecars and canonical manifests (183ms)
+    [32m✔[39m rejects re-committed CSV grammar/header/row/date/float/flag/event corruption, not just claimed SHA mismatches (125ms)
+    [32m✔[39m enforces re-committed schema/policy/identity, exact context/metrics and daily/log metadata linkage (214ms)
+    [32m✔[39m rejects missing/extra inventory, traversal, secret and device paths without disk writes
+    [32m✔[39m loads the exact layout with no writes/network/private-env, and refuses symlinks/junctions/hardlinks/devices in ALL consumed path types (1062ms)
+
+  Offline v2 tree-only registration preparation
+    [32m✔[39m decodes exact root/count/label calldata and pins the frozen Sepolia address without claiming semantic validation
+    [32m✔[39m refuses invalid counts, depth, schema, label, zero or wrong declared/expected roots
+    [32m✔[39m refuses missing, reordered, duplicate or malformed leaves and incomplete/tampered levels
+    [32m✔[39m refuses incomplete, duplicate, wrong-identity, wrong-depth or tampered external proof sets
+    [32m✔[39m validates canonical JSON bytes/SHA links and refuses duplicate keys, changed bytes, unsafe numbers or invalid UTF-8
+    [32m✔[39m refuses a mismatched contract or receipt chain/type and has no env defaults or broadcast flags
+    [32m✔[39m imports and generates a preview in a managed-Node child with sockets/fetch blocked and private env access forbidden (452ms)
+
+  MerkleRegistry
+    merkle root: 10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5
+    register gas: 116984
+    [32m✔[39m registers the 64-leaf root and exposes the entry
+    [32m✔[39m emits RootRegistered with sender, leaf count and label
+    [32m✔[39m rejects zero root, duplicate root and non-power-of-two leaf counts
+    [32m✔[39m rebuilds the Python tree root independently in TypeScript
+    [32m✔[39m verifies all 64 inclusion proofs on-chain (40ms)
+    [32m✔[39m rejects a wrong leaf, wrong index or tampered proof element
+    [32m✔[39m reverts on unknown root, depth mismatch and out-of-range index
+
+
+  30 passing (18s)
+
+

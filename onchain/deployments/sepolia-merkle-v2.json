@@ -1,0 +1,30 @@
+{
+  "schema": "msbd5017.merkle_root_registration.v1",
+  "chain_id": 11155111,
+  "contract": "MerkleRegistry",
+  "address": "0x2ccc1d9914b14299ec6b5916e6951056fd47c20a",
+  "registrant": "0xfc49a3ffff36c69da6f081d6d1389a15af54c350",
+  "root": "f6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f",
+  "leaf_count": 64,
+  "depth": 6,
+  "label": "msbd5017.merkle.v2",
+  "policy_sha256": "955a27c5fc8076029e0eeba5f527c15d7845a0676464ddf5cb69be936c64c31a",
+  "record_schema": "msbd5017.semantic_run.v2",
+  "register": {
+    "tx": "0xa5cb35da81d0186fa720c00780d9dbb02037c98b3d87e96ad06e9b7561031c3b",
+    "block_number": 12268537,
+    "gas_used": 685360,
+    "gas_limit": 805668
+  },
+  "paid_fee_wei": "304915293280",
+  "block_timestamp": 1796374368,
+  "wallet_execution": {
+    "tx_type": 4,
+    "outer_target": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+    "inner_call_exact": true,
+    "note": "EIP-7702 smart-account batch; gas exceeds the plain authorization cap of 561352; account delegation code was added."
+  },
+  "v1_root_preserved": true,
+  "onchain_proofs": "64/64",
+  "verified_by": "final_reproduction/chain_checks_2026-12-04/verify_semantic_v2_registration.py"
+}

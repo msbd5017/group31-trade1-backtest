@@ -1,0 +1,15 @@
+{
+  "index": 30,
+  "leaf": "7f27d40be3edc59a8ce5a5611cdadfe8fbba989c621dddcc24d1d3ce94554bd9",
+  "proof": [
+    "83bb3c19ed06757de75f401c5b870ebab2f3afe09414ceca1ca688dfccb4375e",
+    "d14fc75aea170b61bfadf278cd2b9fb3668e401266778b732eb043616d6f9e44",
+    "82b223a0261ef4f0b90cd8d338faa7163389dea8de3dc885ac3a5a1dde008200",
+    "acc88c98440a1d6b2cb8666eb5791cf8757d44486c70add496ae174ec3006b54",
+    "38883394894c1da6dc2602698a691f6a45f0e64fcc794d9f45a867f74ddc7fd4",
+    "86d0d3aac1643f88ab742d78da4e522c15c3e657c70da8dfee4e934761ab25f9"
+  ],
+  "root": "10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5",
+  "run_id": "equal_weight_monthly__lag1__cost5p0000__stop15p0_cd20",
+  "schema": "msbd5017.merkle_proof.v1"
+}

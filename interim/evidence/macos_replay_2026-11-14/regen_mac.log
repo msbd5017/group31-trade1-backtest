@@ -1,0 +1,87 @@
+===== 检查 C：从零重跑 =====
+价格 2005-01-03 ~ 2025-12-30，执行延迟 1 个交易日
+buy_and_hold_SPY__lag1__cost0p0000: CAGR 0.135265，Sharpe 0.818821，MDD -0.337173，止损 0 次，SHA-256 6915ccf12a8ca4ff52e887a1ec7456e1726e5cf35ab601ba829e769702d742bf
+buy_and_hold_SPY__lag1__cost0p0000__stop10p0_cd20: CAGR 0.130744，Sharpe 0.954668，MDD -0.270123，止损 10 次，SHA-256 1927789c70a90aa4bb2e80a5125244b91172b95e2cf61e70441fddd49f7c8598
+buy_and_hold_SPY__lag1__cost0p0000__stop15p0_cd20: CAGR 0.118035，Sharpe 0.826048，MDD -0.238388，止损 5 次，SHA-256 1dfdc08e84578c61c0750335a0ce9a6555eec4e4b5893026d4cc41c924b91466
+buy_and_hold_SPY__lag1__cost0p0000__stop20p0_cd20: CAGR 0.126557，Sharpe 0.819323，MDD -0.270191，止损 2 次，SHA-256 5ace4eb7c88e7517d5a5edfb19854409594cb4108d2cf9ab5eb815fd570c858a
+buy_and_hold_SPY__lag1__cost5p0000: CAGR 0.135265，Sharpe 0.818821，MDD -0.337173，止损 0 次，SHA-256 49d7f23132fbb8fdd55864664f9505eb393603963c87633838ae8e22ca75c8cb
+buy_and_hold_SPY__lag1__cost5p0000__stop10p0_cd20: CAGR 0.129800，Sharpe 0.948571，MDD -0.273037，止损 10 次，SHA-256 744a98d1c4ebc9b986932534de14b9b5a98856200f8be6a340ba1e7581abb523
+buy_and_hold_SPY__lag1__cost5p0000__stop15p0_cd20: CAGR 0.117568，Sharpe 0.823295，MDD -0.239911，止损 5 次，SHA-256 27464621f6ba22c8acbca88c1f9991ddadb7f7227f4c2b98e263f6485f26a23c
+buy_and_hold_SPY__lag1__cost5p0000__stop20p0_cd20: CAGR 0.126369，Sharpe 0.818381，MDD -0.270921，止损 2 次，SHA-256 1304e20f334d5ffaf479b942459f9c9632bfcbea5b78eba075ed67378d528912
+buy_and_hold_SPY__lag1__cost10p0000: CAGR 0.135265，Sharpe 0.818821，MDD -0.337173，止损 0 次，SHA-256 01f07e057a4c12e5c5d2836e1c734b62f7fa1c7a5a54b618f94150381bad0d98
+buy_and_hold_SPY__lag1__cost10p0000__stop10p0_cd20: CAGR 0.128856，Sharpe 0.942455，MDD -0.275941，止损 10 次，SHA-256 c9ac3d2da248e6ee33d0fc2bd1931f8741af6bafc8dfa0057f8e0986c404308d
+buy_and_hold_SPY__lag1__cost10p0000__stop15p0_cd20: CAGR 0.117101，Sharpe 0.820534，MDD -0.241430，止损 5 次，SHA-256 fbecae88c825981b1a546b6f8267a4c163d9ff5e46d82c923aaa2b15718beb54
+buy_and_hold_SPY__lag1__cost10p0000__stop20p0_cd20: CAGR 0.126181，Sharpe 0.817435，MDD -0.271650，止损 2 次，SHA-256 2eebca5d5cca4c709a7d93e273e0102696e35023d40fb45d48802d909c18121b
+buy_and_hold_SPY__lag1__cost25p0000: CAGR 0.135265，Sharpe 0.818821，MDD -0.337173，止损 0 次，SHA-256 841ff07e46f8afea00d37412328143a161b4b8b4c57af42dd3f9fac5dee7da14
+buy_and_hold_SPY__lag1__cost25p0000__stop10p0_cd20: CAGR 0.126025，Sharpe 0.923997，MDD -0.284593，止损 10 次，SHA-256 0d48881f49a0e492d8a73f28181829ec15d3896bcae840d9972a9466f34a6426
+buy_and_hold_SPY__lag1__cost25p0000__stop15p0_cd20: CAGR 0.115700，Sharpe 0.812202，MDD -0.245976，止损 5 次，SHA-256 9edbe56792bccaa488ae273bce73fa30d06553bfa136c51fc3b9e996b9be86a7
+buy_and_hold_SPY__lag1__cost25p0000__stop20p0_cd20: CAGR 0.125616，Sharpe 0.814580，MDD -0.273836，止损 2 次，SHA-256 20f615d65725edd8197bb4dc732e11511cd5609c51b28010bc07f3d1dcdf09da
+equal_weight_monthly__lag1__cost0p0000: CAGR 0.104519，Sharpe 0.874309，MDD -0.263061，止损 0 次，SHA-256 e3cfadd902edc710d3732d2c9aef738705851ccc664410b2b7906af82197504e
+equal_weight_monthly__lag1__cost0p0000__stop10p0_cd20: CAGR 0.078167，Sharpe 0.748667，MDD -0.258639，止损 8 次，SHA-256 3f5365c27dac4cacbc329c3eba64cd533af8b95a91670e170085c61ca3083bfb
+equal_weight_monthly__lag1__cost0p0000__stop15p0_cd20: CAGR 0.087041，Sharpe 0.790663，MDD -0.298017，止损 3 次，SHA-256 ebfa2cca5710c0ecd877e6e05285b728f1b6cde7744a9011352247f88f246cb5
+equal_weight_monthly__lag1__cost0p0000__stop20p0_cd20: CAGR 0.092161，Sharpe 0.810402，MDD -0.277454，止损 2 次，SHA-256 0a08f9b95f6e12c1dec3303d41698fba242ed3c688ba1cf7c97961c1d5c7a797
+equal_weight_monthly__lag1__cost5p0000: CAGR 0.104349，Sharpe 0.873048，MDD -0.263178，止损 0 次，SHA-256 723e52e813b4dff605f8d9690743ee635f7bc9c96889e2bf72860d947286fa0f
+equal_weight_monthly__lag1__cost5p0000__stop10p0_cd20: CAGR 0.077301，Sharpe 0.741068，MDD -0.260954，止损 8 次，SHA-256 2e53195e97d4323e313c092eafdb74ccff3bca342d0c1ab30b1c9b4adb9f33df
+equal_weight_monthly__lag1__cost5p0000__stop15p0_cd20: CAGR 0.088033，Sharpe 0.799991，MDD -0.288487，止损 3 次，SHA-256 9ca23861d37a0c35af8ff7e874c8dfe28f5cff244ff5a2701c1b0e8ed0c674a1
+equal_weight_monthly__lag1__cost5p0000__stop20p0_cd20: CAGR 0.091820，Sharpe 0.807772，MDD -0.278274，止损 2 次，SHA-256 616709918a3db62ca988e14c8371390cc3def14a8b794851313732c3df71cf8b
+equal_weight_monthly__lag1__cost10p0000: CAGR 0.104178，Sharpe 0.871787，MDD -0.263295，止损 0 次，SHA-256 04f04ecb88d38b5a0573095debff069e6559bc7ddeedb9e03e8c26eccc862542
+equal_weight_monthly__lag1__cost10p0000__stop10p0_cd20: CAGR 0.076436，Sharpe 0.733453，MDD -0.263263，止损 8 次，SHA-256 d4eff8e6dcf7b343ec75fc22c4809067fe871e231a41ff4b914faa992f4af47d
+equal_weight_monthly__lag1__cost10p0000__stop15p0_cd20: CAGR 0.087602，Sharpe 0.796602，MDD -0.290029，止损 3 次，SHA-256 127740dc39e7be6f2c8363aa55fb99166e016827842492344f7242743ccb6530
+equal_weight_monthly__lag1__cost10p0000__stop20p0_cd20: CAGR 0.091478，Sharpe 0.805137，MDD -0.279094，止损 2 次，SHA-256 f58dc87ea65bf15a80d60c5cd2bad4dc81f34f40255dce5a0941d56948c034ee
+equal_weight_monthly__lag1__cost25p0000: CAGR 0.103668，Sharpe 0.868002，MDD -0.263644，止损 0 次，SHA-256 54d8770340c26eb8e630e06d54611db3821e60bb0a5914dba1772876ed4c88b3
+equal_weight_monthly__lag1__cost25p0000__stop10p0_cd20: CAGR 0.073841，Sharpe 0.710519，MDD -0.270152，止损 8 次，SHA-256 54951c1c930786ac8d4dc0943de89fe0768115b6187e5fe0170cdb35e82caf17
+equal_weight_monthly__lag1__cost25p0000__stop15p0_cd20: CAGR 0.086311，Sharpe 0.786382，MDD -0.294637，止损 3 次，SHA-256 cf7774c3de47610fd57b14ae10c587bee9e8b07c6a9951e18682162e37678f59
+equal_weight_monthly__lag1__cost25p0000__stop20p0_cd20: CAGR 0.090454，Sharpe 0.797201，MDD -0.281549，止损 2 次，SHA-256 4efec4df88809623f48368cb5339b82166919d950f9be2027da73a3b52b94fd4
+tsmom_12m__lag1__cost0p0000: CAGR 0.062845，Sharpe 0.711218，MDD -0.177613，止损 0 次，SHA-256 663eb6c9ea33eaf81ecdc6f4d6a2f402d6bc17404f5a9ddb31498c8923cbadba
+tsmom_12m__lag1__cost0p0000__stop10p0_cd20: CAGR 0.048749，Sharpe 0.599330，MDD -0.163289，止损 4 次，SHA-256 bc71126af34c44b82cde27ec27d0dd0c9a134585f170097b45db8f60b509a75d
+tsmom_12m__lag1__cost0p0000__stop15p0_cd20: CAGR 0.056704，Sharpe 0.661920，MDD -0.160635，止损 1 次，SHA-256 4aac8306b807b2169ba2517ee853af1b1937af422a842d4c9352c860fbfdf38e
+tsmom_12m__lag1__cost0p0000__stop20p0_cd20: CAGR 0.062845，Sharpe 0.711218，MDD -0.177613，止损 0 次，SHA-256 dd59cf9a57fe1244fbf56918d458a81dfd4d3a07d5e10c3f79ca384979ada717
+tsmom_12m__lag1__cost5p0000: CAGR 0.062091，Sharpe 0.703509，MDD -0.177692，止损 0 次，SHA-256 42090b7c40e0ef477a86f8d05bd247b3bdaa6dfed8daf90c873d9a155ecf5950
+tsmom_12m__lag1__cost5p0000__stop10p0_cd20: CAGR 0.047848，Sharpe 0.589374，MDD -0.164935，止损 4 次，SHA-256 f086703a4a54ba5f132aa4b27a48a4b24f777f21791e91c6f48dddd3e578e1e2
+tsmom_12m__lag1__cost5p0000__stop15p0_cd20: CAGR 0.055912，Sharpe 0.653630，MDD -0.160715，止损 1 次，SHA-256 2473e311d2780473abe1d2f34783f706a762176bee42d831a4d3d219ada2ee68
+tsmom_12m__lag1__cost5p0000__stop20p0_cd20: CAGR 0.062091，Sharpe 0.703509，MDD -0.177692，止损 0 次，SHA-256 63c782e06a0b8963c78d94576b3370d40dcc025e83960b8e76dfe38c46ec9642
+tsmom_12m__lag1__cost10p0000: CAGR 0.061337，Sharpe 0.695793，MDD -0.177770，止损 0 次，SHA-256 09e24d5234ea882cede0e6e3d6ad6429a000d6cd01c11de2871f1d61ed3c8897
+tsmom_12m__lag1__cost10p0000__stop10p0_cd20: CAGR 0.046949，Sharpe 0.579403，MDD -0.166577，止损 4 次，SHA-256 2b34cfad0faba1735b118b571b330e3e0a5da97a4cb84f5317a854ff63daf932
+tsmom_12m__lag1__cost10p0000__stop15p0_cd20: CAGR 0.055121，Sharpe 0.645330，MDD -0.160795，止损 1 次，SHA-256 9890755f194230ace919d8c953f6c61e5bf8000dce1bd397df293ea128e6d86d
+tsmom_12m__lag1__cost10p0000__stop20p0_cd20: CAGR 0.061337，Sharpe 0.695793，MDD -0.177770，止损 0 次，SHA-256 26a5f80eedcb73782dc2a4ec8dabc1c40d7dd5715ea361c5d6a8581cd2b14a88
+tsmom_12m__lag1__cost25p0000: CAGR 0.059078，Sharpe 0.672596，MDD -0.178004，止损 0 次，SHA-256 ff02ccdf5e111e534c811a6c3d0c2524750e01256ab297787c926396f147d2f4
+tsmom_12m__lag1__cost25p0000__stop10p0_cd20: CAGR 0.044253，Sharpe 0.549406，MDD -0.171487，止损 4 次，SHA-256 bb735aa948ba6ab4cbb0384f44d78d9ab1fb53dab6692d247e3aa25b7683b69c
+tsmom_12m__lag1__cost25p0000__stop15p0_cd20: CAGR 0.052752，Sharpe 0.620365，MDD -0.161034，止损 1 次，SHA-256 ba121485787e1191940aa9cf8468b34f98084825708c5cae313f047c08a485b6
+tsmom_12m__lag1__cost25p0000__stop20p0_cd20: CAGR 0.059078，Sharpe 0.672596，MDD -0.178004，止损 0 次，SHA-256 67e2126de5bbbdd4c038071a7df5f513a6a491e16b20f12b025b4ee67870960b
+inverse_volatility__lag1__cost0p0000: CAGR 0.099265，Sharpe 0.899346，MDD -0.253424，止损 0 次，SHA-256 2feee2856363b6ad7e373dce356bde689d4f77195dc5222f426e17ced19054ce
+inverse_volatility__lag1__cost0p0000__stop10p0_cd20: CAGR 0.079916，Sharpe 0.810763，MDD -0.196852，止损 6 次，SHA-256 3236d88a71a47e4c2942c5e070c30fc34fdf37ac1c795aeeafb8b620dd0a3a8c
+inverse_volatility__lag1__cost0p0000__stop15p0_cd20: CAGR 0.090981，Sharpe 0.871961，MDD -0.262140，止损 2 次，SHA-256 461c324550ded78f685b8b773382403867bd9ffa31c8202d662ffc9ea2d352fb
+inverse_volatility__lag1__cost0p0000__stop20p0_cd20: CAGR 0.093130，Sharpe 0.887641，MDD -0.215775，止损 2 次，SHA-256 e1aa2175ba53bdf29d7d5d3a587cd981596d559def641ba860195a777e851ed7
+inverse_volatility__lag1__cost5p0000: CAGR 0.098749，Sharpe 0.895178，MDD -0.253689，止损 0 次，SHA-256 7ea3b4899f4d1b691492027fde2b32f53c4d6d9e6b929a379ba0c17b7dcb921c
+inverse_volatility__lag1__cost5p0000__stop10p0_cd20: CAGR 0.078894，Sharpe 0.801152，MDD -0.198726，止损 6 次，SHA-256 a18b52cf933645c47dc5134f039630ff03f9a67d1b8f11211c71df043d532581
+inverse_volatility__lag1__cost5p0000__stop15p0_cd20: CAGR 0.090295，Sharpe 0.866161，MDD -0.263129，止损 2 次，SHA-256 f8795607be236c221a2f97c6143c20c1f224d6785ef589fb69075b2b89573dba
+inverse_volatility__lag1__cost5p0000__stop20p0_cd20: CAGR 0.092076，Sharpe 0.878327，MDD -0.222696，止损 2 次，SHA-256 caffc43adb3ee623008eccb602c65eabb7f9b7f02d2e4a5018e942d5f7d444c2
+inverse_volatility__lag1__cost10p0000: CAGR 0.098233，Sharpe 0.891008，MDD -0.253954，止损 0 次，SHA-256 3be2664065fe5186915594522d9f5f7b64795ed3e9d8951aa66440fcce9299bc
+inverse_volatility__lag1__cost10p0000__stop10p0_cd20: CAGR 0.077872，Sharpe 0.791527，MDD -0.200597，止损 6 次，SHA-256 11486e54e5e0db02c9f719605a35e0db875f3bd41f84731a862672035e10cdf2
+inverse_volatility__lag1__cost10p0000__stop15p0_cd20: CAGR 0.089610，Sharpe 0.860351，MDD -0.264118，止损 2 次，SHA-256 dae954cc2340c360d10a1abf14361794800275d699555e950bd4b15d723904c8
+inverse_volatility__lag1__cost10p0000__stop20p0_cd20: CAGR 0.091392，Sharpe 0.872552，MDD -0.223722，止损 2 次，SHA-256 22d164149bb6c679d30b69d9d3e69904a0a5e0c43af75efbf35c80aa9143b7e3
+inverse_volatility__lag1__cost25p0000: CAGR 0.096687，Sharpe 0.878489，MDD -0.254750，止损 0 次，SHA-256 b10a3f725e0966177fa4fa782febd4ab395421d44a734f5f979d45e5d2ec4712
+inverse_volatility__lag1__cost25p0000__stop10p0_cd20: CAGR 0.074812，Sharpe 0.762578，MDD -0.206188，止损 6 次，SHA-256 c43821cae71b854cc49929974bc6b74302b95fc2d6aedcd7e0c4cd7eef52080a
+inverse_volatility__lag1__cost25p0000__stop15p0_cd20: CAGR 0.087556，Sharpe 0.842865，MDD -0.267076，止损 2 次，SHA-256 7b3906ac4d2e0ef387e04791e2c2d2a32a7dcbc2fe4772a9078a4e327a4500e5
+inverse_volatility__lag1__cost25p0000__stop20p0_cd20: CAGR 0.089339，Sharpe 0.855171，MDD -0.226793，止损 2 次，SHA-256 21bfd0864bda5fb5922ea0f0e2ac86a74d2bc81fb67984c2707051b8f996a185
+已保存 64 次运行和 256 个窗口结果。
+不一致  当前的记录、日志或汇总与已保存的 manifest 不一致。
+
+==================================================
+检查 C 结果汇总（重建摘要定位）
+==================================================
+重建 manifest 字节数：36468（与原文件相同）
+重建摘要：f11660b5f6cd5ac3b855ca7a292932a0f847e626094efd89466393da0dda27fd
+原摘要  ：8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692
+判定：不一致。未使用 --write，原承诺未被覆盖。
+
+差异定位（逐文件比对 frozen/ 与重建产物）：
+  记录摘要相同 11 / 64，不同 53 / 64
+  daily CSV 逐字节相同 13 / 64，logs 12 / 64，合计 25 / 128
+  64 份记录的 metrics 字段逐位相同（CAGR、Sharpe、最大回撤、年化换手、Calmar 全等）
+  差异只出现在 drawdown 列，两类：
+    (1) 负零：-0.0000000000 与 0.0000000000，数值相等、字节不同
+    (2) 末位：-0.2329042766 与 -0.2329042765，相差 1e-10，即十位小数最后一位
+  11 份摘要不变的记录全部为 buy_and_hold_SPY，回撤长期为零，不触发上述两类差异
+结论：数值级复现成立（1e-9 容差内）；跨平台字节级复现不成立。
+原因：drawdown 涉及累积最大值的浮点比较与除法，跨 CPU/BLAS 产生 1 ulp 差异；指标层用 Decimal 定点六位故不受影响，CSV 层直接输出浮点故受影响。

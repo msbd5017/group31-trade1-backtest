@@ -1,0 +1,32 @@
+{
+  "language": "Solidity",
+  "settings": {
+    "evmVersion": "osaka",
+    "outputSelection": {
+      "*": {
+        "": [
+          "ast"
+        ],
+        "*": [
+          "abi",
+          "evm.bytecode.linkReferences",
+          "evm.bytecode.object",
+          "evm.bytecode.opcodes",
+          "evm.bytecode.sourceMap",
+          "evm.deployedBytecode.immutableReferences",
+          "evm.deployedBytecode.linkReferences",
+          "evm.deployedBytecode.object",
+          "evm.deployedBytecode.opcodes",
+          "evm.deployedBytecode.sourceMap",
+          "evm.methodIdentifiers"
+        ]
+      }
+    },
+    "remappings": []
+  },
+  "sources": {
+    "project/contracts/MerkleRegistry.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @title MerkleRegistry\n/// @notice Append-only public registry of Merkle roots with on-chain inclusion proofs.\n/// @dev No owner, no fees, no upgrade path. A root can be registered once.\n///      Tree spec: leaves are 32-byte record digests; node = sha256(left || right);\n///      leaf count must be a power of two; proof length must equal log2(leafCount);\n///      bit k of the leaf index selects the sibling order at level k.\ncontract MerkleRegistry {\n    struct Entry {\n        uint64 timestamp;\n        uint64 blockNumber;\n        address registrant;\n        uint256 leafCount;\n        string label;\n    }\n\n    mapping(bytes32 => Entry) private _roots;\n\n    event RootRegistered(\n        bytes32 indexed root,\n        address indexed registrant,\n        uint256 leafCount,\n        string label,\n        uint64 timestamp\n    );\n\n    error EmptyRoot();\n    error InvalidLeafCount(uint256 leafCount);\n    error AlreadyRegistered(bytes32 root);\n    error UnknownRoot(bytes32 root);\n    error ProofTooLong(uint256 length);\n    error DepthMismatch(uint256 proofLength, uint256 leafCount);\n    error IndexOutOfRange(uint256 index, uint256 leafCount);\n\n    function registerRoot(bytes32 root, uint256 leafCount, string calldata label) external {\n        if (root == bytes32(0)) revert EmptyRoot();\n        if (leafCount == 0 || (leafCount & (leafCount - 1)) != 0) {\n            revert InvalidLeafCount(leafCount);\n        }\n        if (_roots[root].timestamp != 0) revert AlreadyRegistered(root);\n\n        _roots[root] = Entry({\n            timestamp: uint64(block.timestamp),\n            blockNumber: uint64(block.number),\n            registrant: msg.sender,\n            leafCount: leafCount,\n            label: label\n        });\n\n        emit RootRegistered(root, msg.sender, leafCount, label, uint64(block.timestamp));\n    }\n\n    function rootExists(bytes32 root) external view returns (bool) {\n        return _roots[root].timestamp != 0;\n    }\n\n    function getRoot(bytes32 root) external view returns (Entry memory) {\n        return _roots[root];\n    }\n\n    function verifyInclusion(\n        bytes32 root,\n        bytes32 leaf,\n        bytes32[] calldata proof,\n        uint256 index\n    ) external view returns (bool) {\n        Entry storage entry = _roots[root];\n        if (entry.timestamp == 0) revert UnknownRoot(root);\n        if (proof.length > 63) revert ProofTooLong(proof.length);\n        if ((1 << proof.length) != entry.leafCount) {\n            revert DepthMismatch(proof.length, entry.leafCount);\n        }\n        if (index >= entry.leafCount) revert IndexOutOfRange(index, entry.leafCount);\n\n        bytes32 current = leaf;\n        for (uint256 k = 0; k < proof.length; k++) {\n            if (index & 1 == 0) {\n                current = sha256(abi.encodePacked(current, proof[k]));\n            } else {\n                current = sha256(abi.encodePacked(proof[k], current));\n            }\n            index >>= 1;\n        }\n        return current == root;\n    }\n}"
+    }
+  }
+}

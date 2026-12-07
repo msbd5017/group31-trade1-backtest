@@ -1,0 +1,53 @@
+{
+  "schema": "msbd5017.experiment_plan.v1",
+  "primary_window": "full",
+  "execution_lag": 1,
+  "trading_days": 252,
+  "cost_bps": [0.0, 5.0, 10.0, 25.0],
+  "stop_loss_variants": [
+    null,
+    {"threshold": 0.10, "cooldown_sessions": 20},
+    {"threshold": 0.15, "cooldown_sessions": 20},
+    {"threshold": 0.20, "cooldown_sessions": 20}
+  ],
+  "windows": {
+    "full": {
+      "start": "2014-01-01",
+      "end": "2025-12-31",
+      "role": "descriptive"
+    },
+    "development": {
+      "start": "2014-01-01",
+      "end": "2019-12-31",
+      "role": "development"
+    },
+    "validation": {
+      "start": "2020-01-01",
+      "end": "2022-12-31",
+      "role": "validation"
+    },
+    "holdout": {
+      "start": "2023-01-01",
+      "end": "2025-12-31",
+      "role": "final_holdout"
+    }
+  },
+  "strategies": [
+    {
+      "name": "buy_and_hold_SPY",
+      "params": {"asset": "SPY"}
+    },
+    {
+      "name": "equal_weight_monthly",
+      "params": {}
+    },
+    {
+      "name": "tsmom_12m",
+      "params": {"lookback": 252, "skip": 0}
+    },
+    {
+      "name": "inverse_volatility",
+      "params": {"vol_window": 63}
+    }
+  ]
+}

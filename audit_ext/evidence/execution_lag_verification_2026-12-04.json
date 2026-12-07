@@ -1,0 +1,20 @@
+{
+  "schema": "msbd5017.execution_lag_verification.v1",
+  "source": "execution_lag_local_2026-12-04/experiment.json",
+  "status": "pass",
+  "verified_file_hashes": 131,
+  "strict_record_models_passed": 32,
+  "typed_csvs_passed": 64,
+  "summary_rows": 128,
+  "lag1_frozen_metric_matches": 64,
+  "paired_rows_exactly_recomputed": 64,
+  "metric_fields_checked_against_frozen": ["cagr", "volatility", "sharpe", "max_drawdown", "annual_turnover", "avg_cash", "calmar"],
+  "scope": "Inventory SHA-256, strict record schema, typed finite CSV validation, all paired Decimal differences, and every lag1 strategy/cost/window selected metric against frozen summary. No new independent-machine or chain verification.",
+  "full_cost5_cagr_delta_percentage_points": {
+    "buy_and_hold_SPY": "0.0000",
+    "equal_weight_monthly": "-0.0312",
+    "inverse_volatility": "-0.1159",
+    "tsmom_12m": "-0.0132"
+  },
+  "interpretation": "Post-hoc descriptive sensitivity on previously examined frozen data; no preregistration, fresh unseen holdout or profitability claim."
+}

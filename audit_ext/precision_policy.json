@@ -1,0 +1,43 @@
+{
+  "schema": "msbd5017.audit_ext.precision_policy.v1",
+  "record_schema": "msbd5017.backtest_run.v3",
+  "legacy": {
+    "metric_strings": "Exact text equality after records._metric: Decimal.from_float, ROUND_HALF_EVEN, six decimal places. Cost uses four decimal places.",
+    "metric_negative_zero": "Preserve -0.000000; it is not textually equal to 0.000000.",
+    "metric_nonfinite": "records._metric maps NaN and both infinities to the literal string nan. Preserve this historical representation.",
+    "float_reference": "rebuilt",
+    "rtol": 1e-9,
+    "atol": 1e-9,
+    "finite_rule": "abs(saved - rebuilt) <= atol + rtol * abs(rebuilt)",
+    "csv_dispatch": "The frozen verifier uses floating comparison only when both pandas-inferred dtypes are floating; otherwise it compares strings after filling missing values with a NUL sentinel.",
+    "equal_nan": true,
+    "csv_nonfinite": "Paired NaN and same-signed infinity compare equal in the legacy floating branch.",
+    "csv_negative_zero": "Numerically equal to positive zero.",
+    "csv_missing": "The legacy parser uses pandas default NA recognition, including empty strings and textual NA markers.",
+    "columns_dates": "Column order and the parsed date index must match exactly. Equal file bytes bypass legacy parsing."
+  },
+  "strict": {
+    "float_columns": ["net_return", "nav", "drawdown", "turnover", "cash"],
+    "float_prefixes": ["weight_", "scheduled_target_"],
+    "integer_flags": ["rebalance", "scheduled_rebalance"],
+    "integer_flag_values": ["0", "1"],
+    "event_column": "risk_event",
+    "event_values": ["", "stop_liquidation", "stop_reentry"],
+    "dates": "Real ISO YYYY-MM-DD dates, unique and strictly increasing; exact equality between outputs.",
+    "floating_values": "All sequence values must be finite and non-missing. Signed zero is valid. The finite comparison uses the legacy formula and rebuilt reference direction.",
+    "events": "Preserve raw CSV text. Empty text means no event. NA, NaN, null and other textual missing markers are invalid, not empty events.",
+    "flags": "Raw tokens must be 0 or 1; compare exactly, never with a floating tolerance.",
+    "metric_strings": "Six-decimal strings or the exact historical nan string; never renormalize negative zero. Missing or extra metric fields are invalid.",
+    "unknown_columns": "Reject columns not specified by the run's committed artifact metadata or the known field families."
+  },
+  "modes": {
+    "original": "Check the saved bytes against their commitments before comparing to an independently recomputed result. Integrity failure is never waived by numeric agreement.",
+    "compare": "Check each directory's own record/log commitments and match run identity, configuration, code and input background. Compare candidate outputs numerically without requiring their artifact hashes to equal the original hashes. Candidate values are the rebuilt reference. Environment versions are recorded rather than required to match."
+  },
+  "diagnostics": {
+    "max_abs_error": "Largest absolute error among finite pairs in this field; null when no finite pair exists, the field is non-numeric, or subtraction overflows. max_abs_error_overflowed explicitly marks the latter and the comparison fails.",
+    "allowed_threshold": "Tolerance at the location of max_abs_error, not a universal error bound.",
+    "first_failure": "Zero-based data-row position, date, observed values and applicable threshold when comparison fails.",
+    "status_separation": "legacy_replay reports historical comparison behavior. validity and numeric_replay report the new explicit checks separately."
+  }
+}

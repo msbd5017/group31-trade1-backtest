@@ -1,0 +1,18 @@
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 2.681s
+
+OK
+.........................................................................................D:\VirtualEnvs\msbd5017\Lib\site-packages\numpy\core\numeric.py:2332: RuntimeWarning: overflow encountered in subtract
+  return less_equal(abs(x-y), atol + rtol * abs(y))
+.................................................................................................................
+----------------------------------------------------------------------
+Ran 202 tests in 599.918s
+
+OK
+Overall: pass
+Required checks: pass
+  protection: pass=1
+  test_groups: pass=4
+  tests: pass=236
+Offline only. Chain registration and independent-machine execution are not verified.

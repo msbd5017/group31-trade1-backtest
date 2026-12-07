@@ -1,0 +1,20 @@
+{
+  "schema": "msbd5017.registry_deployment.v1",
+  "chain_id": 11155111,
+  "contract": "DigestRegistry",
+  "address": "0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E",
+  "deployer": "0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350",
+  "digest": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+  "label": "msbd5017.manifest.v1",
+  "deploy": {
+    "tx": "0xac8adf3df1d09730cccf024bc767548827108a84037185c78838ef3260cad33b",
+    "block_number": 12125187,
+    "gas_used": 4845716
+  },
+  "register": {
+    "tx": "0x171978015c652e279de779381706bb703f8f52d7841f479f4d6e44998e9e1477",
+    "block_number": 12125188,
+    "gas_used": 352022
+  },
+  "block_timestamp": 1794563508
+}

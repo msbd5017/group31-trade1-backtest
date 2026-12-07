@@ -1,0 +1,30 @@
+===== 检查 D：合约测试输出（本地内存模拟链）=====
+日期: 2026-11-14 15:16:03 HKT
+node: v22.22.2  npm: 10.9.7
+目录: /Users/lixinya/msbd5017_audit/onchain
+
+No contracts to compile
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  DigestRegistry
+    manifest digest: 8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692
+    register gas: 93962
+    ✔ registers the committed manifest digest and exposes the entry
+    ✔ registers the same digest already committed by the calldata anchor
+    ✔ emits DigestRegistered with the sender and label
+    ✔ rejects a zero digest
+    ✔ rejects a duplicate registration
+    ✔ keeps distinct digests independent
+
+
+  6 passing (61ms)
+
+
+6 passing (6 mocha)
+
+退出码=0

@@ -1,0 +1,388 @@
+{
+  "schema": "msbd5017.local_semantic_contract_acceptance.v1",
+  "status": "pass",
+  "provenance": {
+    "generated_at_utc": "2026-12-04T03:41:45.291159+00:00",
+    "invocation": [
+      "D:\\Softwares\\Anaconda\\python.exe",
+      "-B",
+      "-c",
+      "import json, os, subprocess, sys; from pathlib import Path; from audit_ext.provenance import report_provenance; from audit_ext.common import sha256_file; root=Path.cwd(); e=root/\"audit_ext/evidence\"; py=sys.executable; node=\"D:/Softwares/Qoder/Qoder.exe\"; left=\"audit_ext/evidence/semantic_published_local_2026-12-04\"; right=\"audit_ext/evidence/semantic_replay_local_2026-12-04\"; jobs=[(\"semantic\", [py,\"-B\",\"-m\",\"audit_ext.semantic\",\"compare\",\"--left\",left,\"--right\",right],root,{\"SystemRoot\":\"C:/Windows\",\"PATH\":os.environ.get(\"PATH\",\"\")}), (\"preview\",[node,\"onchain/scripts/register-merkle-root.ts\"],root,{\"ELECTRON_RUN_AS_NODE\":\"1\",\"SystemRoot\":\"C:/Windows\",\"MERKLE_TREE\":str(root/left/\"tree_v2.json\"),\"MERKLE_CONTRACT\":\"0x2ccc1d9914b14299ec6b5916e6951056fd47c20a\",\"EXPECTED_ROOT\":\"0xf6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f\"}), (\"typecheck\",[node,\"node_modules/typescript/bin/tsc\",\"--noEmit\",\"--allowImportingTsExtensions\"],root/\"onchain\",{\"ELECTRON_RUN_AS_NODE\":\"1\",\"SystemRoot\":\"C:/Windows\"})]; runs={}; assert all(not (e/name).exists() for name in [\"acceptance_semantic_preview_2026-12-04.json\",\"acceptance_hardhat_2026-12-04.txt\"]); before=report_provenance(); before[\"invocation\"]=sys.orig_argv; before[\"invocation_scope\"]=\"Actual Python one-shot wrapper; exact child invocations recorded separately\"; \nfor name,cmd,cwd,env in jobs:\n p=subprocess.run(cmd,cwd=cwd,env=env,text=True,capture_output=True,timeout=180); assert p.returncode==0,(name,p.stderr,p.stdout); runs[name]={\"invocation\":cmd,\"cwd\":str(cwd),\"nonsecret_environment\":env if name!=\"semantic\" else {\"scope\":\"minimal runtime environment; PATH not retained\"},\"exit_code\":p.returncode,\"stderr\":p.stderr,\"result\":json.loads(p.stdout) if name!=\"typecheck\" else {\"status\":\"pass\",\"stdout\":p.stdout}}\nassert runs[\"semantic\"][\"result\"][\"status\"]==\"pass\" and runs[\"semantic\"][\"result\"][\"roots_equal\"]; assert runs[\"preview\"][\"result\"][\"package_validated\"] and not runs[\"preview\"][\"result\"][\"transaction_authorized\"]; hardhat=Path(\"<local-hardhat-transcript>\").read_bytes(); assert b\"30 passing\" in hardhat; hp=e/\"acceptance_hardhat_2026-12-04.txt\"; hp.write_bytes(hardhat); report={\"schema\":\"msbd5017.local_semantic_contract_acceptance.v1\",\"status\":\"pass\",\"provenance\":before,\"runs\":runs,\"hardhat\":{\"status\":\"pass\",\"exit_code\":0,\"tests_passed\":30,\"network\":\"local EDR only\",\"compilation\":\"not performed; cached artifacts reused\",\"invocation\":[node,\"node_modules/hardhat/dist/src/cli.js\",\"--network\",\"hardhatMainnet\",\"test\",\"mocha\",\"--no-compile\"],\"cwd\":str(root/\"onchain\"),\"nonsecret_environment\":{\"ELECTRON_RUN_AS_NODE\":\"1\"},\"transcript\":hp.relative_to(root).as_posix(),\"transcript_sha256\":sha256_file(hp)},\"cross_machine\":\"not_verified\",\"live_chain\":\"not_checked\",\"broadcast\":\"none\"}; assert report_provenance()[\"implementation\"][\"sha256\"]==before[\"implementation\"][\"sha256\"]; out=e/\"acceptance_semantic_preview_2026-12-04.json\"; out.write_text(json.dumps(report,indent=2,ensure_ascii=True,allow_nan=False)+\"\\n\",encoding=\"utf-8\"); print(json.dumps({\"output\":str(out),\"status\":report[\"status\"],\"root\":runs[\"semantic\"][\"result\"][\"left\"][\"root\"],\"hardhat_passed\":30,\"inventory_files\":runs[\"preview\"][\"result\"][\"validation\"][\"inventory_files\"],\"implementation_sha256\":before[\"implementation\"][\"sha256\"]}))"
+    ],
+    "git_head": "637bfb7ea6f313187bf955a586faf973b57bcfa1",
+    "git_head_scope": "Reference only; implementation fingerprint includes uncommitted source bytes",
+    "implementation": {
+      "sha256": "7f0f4820a29379a2337bff55526305ad0d6380739c744ba4046746d120298bcf",
+      "hash_input": "sorted relative filename, NUL, 8-byte big-endian byte length, raw bytes",
+      "files": [
+        {
+          "path": "audit_ext/__main__.py",
+          "sha256": "b7efce44dc9ce5af03ef281d100cd8dc430dc60a5c0f454b43246e0348ce566e"
+        },
+        {
+          "path": "audit_ext/audit.py",
+          "sha256": "c5c86b24253bb60b12671d5bb3a97dbbe39ba1a42c343f9f0dbd14f61860f036"
+        },
+        {
+          "path": "audit_ext/candidate.py",
+          "sha256": "342aea19d81882dbc4425fc1c7480ee4227a54ca4cf2196cfa46ff1ede2f67be"
+        },
+        {
+          "path": "audit_ext/common.py",
+          "sha256": "c845502bf142bac392d11175da7dae4806098711b26810f97e8406b967ddbc4e"
+        },
+        {
+          "path": "audit_ext/execution_lag.py",
+          "sha256": "5553bd4d0c0f814f1b9b926edbe680615fc031da56588735c573bccbcb05d7f7"
+        },
+        {
+          "path": "audit_ext/precision_policy.json",
+          "sha256": "9ab5df0942e4bc2b55ebf5953020199b02f62b5766ca1143055197f7f3c1c406"
+        },
+        {
+          "path": "audit_ext/provenance.py",
+          "sha256": "8ae014fc8d5ffc1b3926b44d9b5e5352efa7d25b1c4e79af8f72fc3e49c7e18f"
+        },
+        {
+          "path": "audit_ext/regression.py",
+          "sha256": "68fe734bf3b27c62740bcf5c2c09cb5757c5ff1cb26b37d5eb3f942d8e04fef0"
+        },
+        {
+          "path": "audit_ext/replay.py",
+          "sha256": "60fc36f0362e2d197bf3df7e9b12471964bc78980d35868086f384021d00d979"
+        },
+        {
+          "path": "audit_ext/schema.py",
+          "sha256": "e56b9ab8c9a9bddc20245bb72123b97c190d1391fe6ed646653a2d6d0efd8770"
+        },
+        {
+          "path": "audit_ext/schemas.json",
+          "sha256": "7853d19fbdf96556fc152e4e9f7be520ce7a893e511112cafe34650a56c23add"
+        },
+        {
+          "path": "audit_ext/semantic.py",
+          "sha256": "931fca741aee2771d2b4ff5751ecce6a9ed0bc2da3f70d3bf1f6140b397be158"
+        },
+        {
+          "path": "audit_ext/semantic_policy.json",
+          "sha256": "57a6cb5a3439d890f4965be58fe9dc9105a730a090ae92d543ae7bf0afc7f493"
+        },
+        {
+          "path": "audit_ext/tamper_matrix.py",
+          "sha256": "094a8abbd3dc5e2d77aa214440283d2cef545fac5850cedd1c84ee7d1c8e6099"
+        },
+        {
+          "path": "audit_ext/tests/test_candidate.py",
+          "sha256": "117db8f64871b4752557e9fbc021df8bf74911f024bfffbf1ab2e523bbdd51b1"
+        },
+        {
+          "path": "audit_ext/tests/test_cli.py",
+          "sha256": "e8d213bc8efb6607585ba9ccd23e8899cd3a621b0100f2b5bfe8ec5196d2222c"
+        },
+        {
+          "path": "audit_ext/tests/test_execution_lag.py",
+          "sha256": "ffe0e8fdbb8e2610e1bfc9d445ea2c1526105875326f600eaa2f6ab81f1fa07d"
+        },
+        {
+          "path": "audit_ext/tests/test_matrix.py",
+          "sha256": "187dc8900012a88f441c2db0f7533a8ed92c08712bcfc81bef8fc4f4dd0bdc6c"
+        },
+        {
+          "path": "audit_ext/tests/test_portability.py",
+          "sha256": "b6922dd60f9ba83c54d94ddd463fe636d4a0276b04a15a0e9b9f39cb74b2e0f6"
+        },
+        {
+          "path": "audit_ext/tests/test_replay.py",
+          "sha256": "73d48ba5154cb3383acf72301926cb616a51aee71bed8dd86fff50f7a5d8d684"
+        },
+        {
+          "path": "audit_ext/tests/test_schema.py",
+          "sha256": "3e71ba868ccce94324bfd5c8cbad9eb6422e1b6c6fa1367f22afa86e203f00e9"
+        },
+        {
+          "path": "audit_ext/tests/test_semantic.py",
+          "sha256": "f49c745717f60c2e27e9f5c4ea157965938e12beb7e32580cfcbf00d7cec5610"
+        },
+        {
+          "path": "audit_ext/tests/test_validation.py",
+          "sha256": "3757a6466775f29729e95f257ac2b6fe4aa3b9e04931b83da531d2b868d68ca0"
+        },
+        {
+          "path": "audit_ext/validate.py",
+          "sha256": "256cf4d88218f2c5ff3cd422f8040884b58d8829aaea4e84e909e9e4640e2e6f"
+        },
+        {
+          "path": "onchain/contracts/DigestRegistry.sol",
+          "sha256": "d808c3f9daaaff09319c724d642f656209511f0a93fccd896bad40e00b241d4c"
+        },
+        {
+          "path": "onchain/contracts/MerkleRegistry.sol",
+          "sha256": "7d8c09f8f782d45ba51bd80d85b023cacb225b2033ce0cc99b7d079f1abfe4bc"
+        },
+        {
+          "path": "onchain/hardhat.config.ts",
+          "sha256": "aaf2967ac71626487e56176ea738703fe471adce00fd171788ab1117550bdb76"
+        },
+        {
+          "path": "onchain/package.json",
+          "sha256": "12c426814ece803b33f99bee6fe5e15b85c1fe723efa573b37545e14836cc7b6"
+        },
+        {
+          "path": "onchain/scripts/deploy-and-register.ts",
+          "sha256": "ef26d2b66e585c69ae4510ebd61758ec0d49c8f72d0f8f910343149d1d1d2b57"
+        },
+        {
+          "path": "onchain/scripts/deploy-merkle-registry.ts",
+          "sha256": "6c515dde93dd670eb04d65e5358a9e7540d85004fb7a115c77fab63c1afaaad6"
+        },
+        {
+          "path": "onchain/scripts/deploy-registry.ts",
+          "sha256": "0f6730de5ac62c9e72839f58e193d24c0dce4edc7d6feeb40ad7d02b9f5f3818"
+        },
+        {
+          "path": "onchain/scripts/gas-comparison.ts",
+          "sha256": "7e0f536b73f28413b7a0b40584dbbe0f5abbda5b4374e281e3a959ca062d2402"
+        },
+        {
+          "path": "onchain/scripts/register-digest.ts",
+          "sha256": "83b8341ce0864d7e38c297c5647c2f1420d2eeafdc500fbae20ffd51e893f3e0"
+        },
+        {
+          "path": "onchain/scripts/register-merkle-root.ts",
+          "sha256": "55855760cb403d02c1abc3a464511c98b7548e66be41da61e45e8708a34172cb"
+        },
+        {
+          "path": "onchain/test/DigestRegistry.ts",
+          "sha256": "f5ca4cb3267d55b98e8b44cfd4982205b2b332277969e25c8331aebe68dfb292"
+        },
+        {
+          "path": "onchain/test/MerkleAppend.ts",
+          "sha256": "77db6dd3a21593aee023b24b9e966d8aa39086d846b65b221f30736e21a5e178"
+        },
+        {
+          "path": "onchain/test/MerkleRegistry.ts",
+          "sha256": "bfde22c66b5994095b6fba6964316079bd69e1c2243d85021a5b78f5b1839366"
+        }
+      ],
+      "excluded": [
+        "audit_ext/evidence",
+        "documentation",
+        "dependencies",
+        "secrets"
+      ]
+    },
+    "frozen_engine_sha256": "1dbb8cdb9c1bb385b2f440eeb18c60be8ac91d3c068baa615adaebf7bdde8d51",
+    "precision_policy_sha256": "9ab5df0942e4bc2b55ebf5953020199b02f62b5766ca1143055197f7f3c1c406",
+    "environment": {
+      "python": "3.12.4",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "pydantic": "2.14.3",
+      "web3": "7.16.0"
+    },
+    "independent_machine_execution": "not_verified",
+    "invocation_scope": "Actual Python one-shot wrapper; exact child invocations recorded separately"
+  },
+  "runs": {
+    "semantic": {
+      "invocation": [
+        "D:\\VirtualEnvs\\msbd5017\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "audit_ext.semantic",
+        "compare",
+        "--left",
+        "audit_ext/evidence/semantic_published_local_2026-12-04",
+        "--right",
+        "audit_ext/evidence/semantic_replay_local_2026-12-04"
+      ],
+      "cwd": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3",
+      "nonsecret_environment": {
+        "scope": "minimal runtime environment; PATH not retained"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "broadcast": "none",
+        "comparison": "exact_quantized_semantic_scope_not_rtol_atol_equivalence",
+        "cross_machine": "not_verified",
+        "left": {
+          "broadcast": "none",
+          "cross_machine": "not_verified",
+          "findings": [
+            {
+              "allowed_threshold": null,
+              "channel": "semantic",
+              "code": "SEMANTIC_PACKAGE_RECOMPUTED",
+              "field": "package",
+              "first_failure": null,
+              "max_abs_error": null,
+              "object": "audit_ext\\evidence\\semantic_published_local_2026-12-04",
+              "passed": true,
+              "required": true,
+              "status": "pass"
+            },
+            {
+              "allowed_threshold": null,
+              "channel": "cross_machine",
+              "code": "INDEPENDENT_MACHINE_NOT_VERIFIED",
+              "field": "execution",
+              "first_failure": null,
+              "max_abs_error": null,
+              "object": "audit_ext\\evidence\\semantic_published_local_2026-12-04",
+              "passed": null,
+              "required": false,
+              "status": "not_verified"
+            }
+          ],
+          "n_records": 64,
+          "package": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3\\audit_ext\\evidence\\semantic_published_local_2026-12-04",
+          "policy_sha256": "955a27c5fc8076029e0eeba5f527c15d7845a0676464ddf5cb69be936c64c31a",
+          "root": "f6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f",
+          "schema": "msbd5017.semantic_check_report.v2",
+          "status": "pass"
+        },
+        "record_mismatches": [],
+        "right": {
+          "broadcast": "none",
+          "cross_machine": "not_verified",
+          "findings": [
+            {
+              "allowed_threshold": null,
+              "channel": "semantic",
+              "code": "SEMANTIC_PACKAGE_RECOMPUTED",
+              "field": "package",
+              "first_failure": null,
+              "max_abs_error": null,
+              "object": "audit_ext\\evidence\\semantic_replay_local_2026-12-04",
+              "passed": true,
+              "required": true,
+              "status": "pass"
+            },
+            {
+              "allowed_threshold": null,
+              "channel": "cross_machine",
+              "code": "INDEPENDENT_MACHINE_NOT_VERIFIED",
+              "field": "execution",
+              "first_failure": null,
+              "max_abs_error": null,
+              "object": "audit_ext\\evidence\\semantic_replay_local_2026-12-04",
+              "passed": null,
+              "required": false,
+              "status": "not_verified"
+            }
+          ],
+          "n_records": 64,
+          "package": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3\\audit_ext\\evidence\\semantic_replay_local_2026-12-04",
+          "policy_sha256": "955a27c5fc8076029e0eeba5f527c15d7845a0676464ddf5cb69be936c64c31a",
+          "root": "f6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f",
+          "schema": "msbd5017.semantic_check_report.v2",
+          "status": "pass"
+        },
+        "roots_equal": true,
+        "schema": "msbd5017.semantic_compare_report.v2",
+        "status": "pass"
+      }
+    },
+    "preview": {
+      "invocation": [
+        "D:/Softwares/Qoder/Qoder.exe",
+        "onchain/scripts/register-merkle-root.ts"
+      ],
+      "cwd": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3",
+      "nonsecret_environment": {
+        "ELECTRON_RUN_AS_NODE": "1",
+        "SystemRoot": "C:/Windows",
+        "MERKLE_TREE": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3\\audit_ext\\evidence\\semantic_published_local_2026-12-04\\tree_v2.json",
+        "MERKLE_CONTRACT": "0x2ccc1d9914b14299ec6b5916e6951056fd47c20a",
+        "EXPECTED_ROOT": "0xf6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "mode": "offline-semantic-package-preview",
+        "registration_ready": false,
+        "chain_id": 11155111,
+        "root": "0xf6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f",
+        "leaf_count": 64,
+        "depth": 6,
+        "label": "msbd5017.merkle.v2",
+        "address": "0x2ccC1D9914B14299Ec6B5916E6951056fD47C20A",
+        "calldata": "0x447d8869f6cfe013cc1bd19981cc3f4c90e28c95431a7f390013c1d2ec80bbe59161240f0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000126d736264353031372e6d65726b6c652e76320000000000000000000000000000",
+        "value": "0",
+        "validation": {
+          "ordered_unique_leaves": true,
+          "complete_levels_sha256": true,
+          "generated_inclusion_proofs": 64,
+          "expected_root": true,
+          "frozen_registry_address": true,
+          "external_proof_files": 64,
+          "canonical_records_normalized_csv_policy_sha_links": true,
+          "onchain_state": "not_checked: offline",
+          "record_context_and_artifact_scope": true,
+          "normalized_csv_grammar_header_rows_dates_flags_events_finite_float6_positive_zero": true,
+          "canonical_semantic_manifest_tree_proofs": true,
+          "provenance_canonical_bytes_and_sidecar": true,
+          "inventory_files": 325,
+          "inventory_directories": 5,
+          "numeric_replay": "not_checked: no engine execution or metric/return/NAV/weight economic recomputation",
+          "shared_input_fingerprints": "not_checked: code/data digests are committed context; original input bytes are not in this package",
+          "provenance_authenticity": "not_verified: separate self-hash, not semantic commitment",
+          "source_manifest_order": "not_verified: package order checked internally, source v1 manifest not consumed",
+          "cross_machine": "not_verified",
+          "external_authorization_and_live_gates": "not_checked: offline"
+        },
+        "warning": "Offline semantic package integrity only, NOT numeric replay or authorization. Registration remains disabled pending external authorization and live-chain gates. No transaction was signed or sent.",
+        "package_validated": true,
+        "transaction_authorized": false,
+        "policy_sha256": "955a27c5fc8076029e0eeba5f527c15d7845a0676464ddf5cb69be936c64c31a",
+        "tree_path": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3\\audit_ext\\evidence\\semantic_published_local_2026-12-04\\tree_v2.json"
+      }
+    },
+    "typecheck": {
+      "invocation": [
+        "D:/Softwares/Qoder/Qoder.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--allowImportingTsExtensions"
+      ],
+      "cwd": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3\\onchain",
+      "nonsecret_environment": {
+        "ELECTRON_RUN_AS_NODE": "1",
+        "SystemRoot": "C:/Windows"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "status": "pass",
+        "stdout": ""
+      }
+    }
+  },
+  "hardhat": {
+    "status": "pass",
+    "exit_code": 0,
+    "tests_passed": 30,
+    "network": "local EDR only",
+    "compilation": "not performed; cached artifacts reused",
+    "invocation": [
+      "D:/Softwares/Qoder/Qoder.exe",
+      "node_modules/hardhat/dist/src/cli.js",
+      "--network",
+      "hardhatMainnet",
+      "test",
+      "mocha",
+      "--no-compile"
+    ],
+    "cwd": "D:\\Desktop\\5017\\blockchain_backtest_project3(1)\\blockchain_backtest_project3\\onchain",
+    "nonsecret_environment": {
+      "ELECTRON_RUN_AS_NODE": "1"
+    },
+    "transcript": "audit_ext/evidence/acceptance_hardhat_2026-12-04.txt",
+    "transcript_sha256": "44d749c87ac949fea977523a27d5fbee154a11b10812f428010a5633c5f9bd30"
+  },
+  "cross_machine": "not_verified",
+  "live_chain": "not_checked",
+  "broadcast": "none"
+}

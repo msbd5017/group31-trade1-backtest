@@ -1,0 +1,42 @@
+{
+  "schema": "msbd5017.semantic_policy.v2",
+  "record_schema": "msbd5017.semantic_run.v2",
+  "tree_label": "msbd5017.merkle.v2",
+  "canonical_json": "UTF-8, ensure_ascii=true, sorted object keys, comma-colon separators, no trailing newline; duplicate keys and nonstandard JSON numbers rejected",
+  "policy_commitment": "SHA-256 of this policy's canonical JSON; included in every semantic record",
+  "context_fields": ["run_id", "strategy", "params", "cost_bps", "execution_lag", "stop_loss", "execution", "trading_days", "evaluation", "panel", "data", "code"],
+  "excluded_leaf_fields": ["environment", "raw artifact SHA-256", "v1 raw record SHA-256", "source manifest SHA-256", "source v1 Merkle root", "generator", "generation mode", "provenance"],
+  "shared_inputs": "Code and data fingerprints remain the frozen labeled raw-byte fingerprints. Semantic equality requires exactly the same shared code/data input context; this is not code/data normalization.",
+  "metrics": {
+    "places": 6,
+    "rounding": "Decimal(original decimal text), ROUND_HALF_EVEN, never Decimal.from_float",
+    "signed_zero": "Positive zero at six decimal places",
+    "legacy_nan": "Only the exact legacy metric string nan becomes JSON null, explicitly undefined, not zero. Null in a semantic numeric metric is undefined. Missing fields, numeric JSON values, other NaN/Infinity tokens and missing/extra metric windows are rejected.",
+    "float_fields": ["total_return", "cagr", "volatility", "sharpe", "max_drawdown", "annual_turnover", "avg_cash", "calmar"],
+    "integer_fields": ["n_days", "n_rebalances", "n_stop_losses", "n_reentries"],
+    "date_field": "max_drawdown_date"
+  },
+  "fixed_text_context": "Preserve all JSON field types. Cost must already be a four-place finite decimal string. Existing six-place decimal strings in params/stop_loss and execution.cash_daily_return only normalize signed zero at their original six places; other strings, integers, booleans and null are not coerced. JSON floating context values are rejected.",
+  "sequence": {
+    "schema": "msbd5017.semantic_csv.v2",
+    "scopes": ["primary_window", "full_price_panel"],
+    "format": "Canonical UTF-8 CSV, LF including final newline, comma delimiter, minimal quoting, original header and column order",
+    "validation": "replay.validate_csv with expected committed columns, plus actual rows/start/end against artifact metadata and record evaluation/panel context",
+    "places": 6,
+    "rounding": "Decimal(raw decimal token), ROUND_HALF_EVEN; signed rounded zero becomes positive zero",
+    "nonfinite": "All sequence floats must be finite and non-missing; nan and infinity are never undefined sequence values",
+    "float_columns": ["net_return", "nav", "drawdown", "turnover", "cash"],
+    "float_prefixes": ["weight_", "scheduled_target_"],
+    "integer_flags": ["rebalance", "scheduled_rebalance"],
+    "integer_flag_values": ["0", "1"],
+    "event_column": "risk_event",
+    "event_values": ["", "stop_liquidation", "stop_reentry"],
+    "exact_fields": "Dates must be real ISO YYYY-MM-DD, unique and increasing. Dates, integer flags and events retain their exact tokens; altered valid tokens change the hash, invalid tokens are rejected.",
+    "digest": "SHA-256 of the complete normalized CSV including header; artifacts commit scope, rows, columns, start, end, normalization policy and sequence digest, not original raw artifact hashes"
+  },
+  "merkle": "Exactly 64 leaves in the checked source manifest order, SHA-256 of canonical semantic records; SHA-256(left_bytes || right_bytes), no sorted pairs; complete binary levels and one ordered proof per run",
+  "not_tolerance_equivalence": "Six-decimal quantization is NOT rtol/atol equivalence. Values within the v1 1e-9 relative/absolute tolerance can straddle a rounding boundary such as 0.1234565 and have DIFFERENT normalized digests. Equal digests mean exact equality of this quantized semantic scope, not a tolerance test.",
+  "provenance": "V1 raw integrity, source package/manifest/root, environment and generation mode are retained separately, never in semantic leaves or tree-root inputs. Local replay uses the original shared engine, not independent-machine execution. Before replay, the candidate's checked code fingerprint must also match the installed shared engine's raw CODE_FILES fingerprint; candidate Python is never imported.",
+  "cross_machine": "not_verified",
+  "broadcast": "none; local offline build/check/compare only"
+}

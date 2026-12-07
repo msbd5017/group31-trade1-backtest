@@ -1,0 +1,15 @@
+{
+  "index": 35,
+  "leaf": "cb2b48228f4bac41d1b6e8bbb82d5dccfd5687d0d0f185a7e02ca31232ae7205",
+  "proof": [
+    "c7256a85cc68962bef84acc2cb5205d63619848a74e439d19054f7792b3ac7ea",
+    "4d4ab407d1facbfc4849e5163f889df7bde1311b2b1e66b6d4dcd3cb84ffce12",
+    "9ebfd8f50d383db5b64132bf92e1b1456a332868815a7a3e10294d41b0a0b94b",
+    "72c312600fbc28f1ce8216910b674d6297beddddb810be549ff3a7c995624bcd",
+    "f3f8dde5beab63220dcd68bfd605c790a7114576c95861b781b14198c701a0d8",
+    "2a2313d625125d5d527199f16a9eff70ead3ebe683fcc60d48ce415651ee7300"
+  ],
+  "root": "10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5",
+  "run_id": "inverse_volatility__lag1__cost0p0000__stop20p0_cd20",
+  "schema": "msbd5017.merkle_proof.v1"
+}

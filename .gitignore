@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.log
+!interim/evidence/macos_replay_2026-11-14/*.log
+.DS_Store
+Thumbs.db
+
+# superseded artifacts
+results/pre_log_commitment_v2.zip
+runs/
+
+# onchain build output
+onchain/node_modules/
+onchain/artifacts/
+onchain/cache/
+onchain/types/
+onchain/dist/

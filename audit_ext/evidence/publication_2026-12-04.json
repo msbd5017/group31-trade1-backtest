@@ -1,0 +1,76 @@
+{
+  "schema": "msbd5017.publication.v1",
+  "date": "2026-12-04",
+  "phase": "authorized_public_delivery_after_offline_acceptance",
+  "authorization": {
+    "scope": [
+      "verify and publish both existing contract sources on Etherscan",
+      "commit and push reviewed project delivery files",
+      "make msbd5017/group31-trade1-backtest public"
+    ],
+    "chain_transaction_authorized": false
+  },
+  "github": {
+    "url": "https://github.com/msbd5017/group31-trade1-backtest",
+    "visibility": "PUBLIC",
+    "is_private": false,
+    "technical_delivery_commit": "2dddd5729a68e157fe92a41d0c9e81ddb37e4a82",
+    "technical_delivery_pushed_to": "main",
+    "observation_method": "authenticated gh repo view and gh API commits/main",
+    "credential_checks": "Credential-pattern scans of tracked history and selected new files produced no matches; sensitive filename history was checked. This is not an exhaustive guarantee of absence.",
+    "excluded_from_new_delivery": [
+      "inherited uncommitted interim PPT modification",
+      "local candidate replay package",
+      "duplicate local semantic replay package",
+      "external handoff snapshot",
+      "older unversioned audit reports",
+      "secret files and dependency caches"
+    ]
+  },
+  "etherscan": {
+    "network": "Sepolia",
+    "chain_id": 11155111,
+    "method": "Solidity Standard JSON Input",
+    "compiler": "v0.8.34+commit.80d5c536",
+    "optimizer_enabled": false,
+    "optimizer_runs_displayed": 200,
+    "evm_version": "osaka",
+    "license": "MIT",
+    "constructor_arguments": "",
+    "contracts": [
+      {
+        "name": "DigestRegistry",
+        "address": "0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E",
+        "url": "https://sepolia.etherscan.io/address/0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E#code",
+        "observed_at_utc": "2026-12-04T04:33:30.062Z",
+        "status": "Source Code Verified",
+        "match": "Exact Match",
+        "submission_result": "Successfully generated matching Bytecode and ABI for Contract Address [0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E]",
+        "standard_input": "audit_ext/evidence/source_verification_local_2026-12-04/DigestRegistry.standard-input.json",
+        "standard_input_sha256": "0728350a4651b27ec459d15f1d203b04cab9901f2a8cee449f68fd85d88f7790"
+      },
+      {
+        "name": "MerkleRegistry",
+        "address": "0x2ccc1d9914b14299ec6b5916e6951056fd47c20a",
+        "url": "https://sepolia.etherscan.io/address/0x2ccc1d9914b14299ec6b5916e6951056fd47c20a#code",
+        "observed_at_utc": "2026-12-04T04:33:09.225Z",
+        "status": "Source Code Verified",
+        "match": "Exact Match",
+        "submission_result": "Successfully generated matching Bytecode and ABI for Contract Address [0x2ccc1d9914b14299ec6b5916e6951056fd47c20a]",
+        "standard_input": "audit_ext/evidence/source_verification_local_2026-12-04/MerkleRegistry.standard-input.json",
+        "standard_input_sha256": "1733cce29740daf71608c9238aafebb5dda4765a3676fec265392db01cc830a5"
+      }
+    ],
+    "observation_method": "In-app browser submission success followed by inspection of each existing contract address source page"
+  },
+  "boundaries": {
+    "chain_transactions_sent": 0,
+    "redeployments": 0,
+    "v1_replacements": 0,
+    "semantic_v2_registered": false,
+    "new_independent_mac_execution_verified": false,
+    "fresh_registry_state_and_inclusion_proofs_verified": false,
+    "final_ppt_submitted": false,
+    "scope_note": "Explorer source matching is not registry-state or inclusion-proof acceptance. This observation record is neither signed nor chain-anchored and does not replace the historical offline acceptance reports or their documentation hashes."
+  }
+}

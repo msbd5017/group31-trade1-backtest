@@ -1,0 +1,222 @@
+{
+  "schema": "msbd5017.source_verification_preparation.v1",
+  "contracts": [
+    {
+      "contract": "DigestRegistry",
+      "fully_qualified_name": "project/contracts/DigestRegistry.sol:DigestRegistry",
+      "compiler": "0.8.34+commit.80d5c536",
+      "evm_version": "osaka",
+      "optimizer": {
+        "enabled": false
+      },
+      "constructor_arguments": "",
+      "source_sha256": "d808c3f9daaaff09319c724d642f656209511f0a93fccd896bad40e00b241d4c",
+      "standard_input": "DigestRegistry.standard-input.json",
+      "standard_input_sha256": "0728350a4651b27ec459d15f1d203b04cab9901f2a8cee449f68fd85d88f7790",
+      "local_source_artifact_build_output_match": true,
+      "runtime_bytecode_sha256": "6fd18a2932cb3b2ca3b1fd36f28c20b57b5b91d94304e43e966bf296021809b9",
+      "live_deployed_bytecode_match": "not_checked"
+    },
+    {
+      "contract": "MerkleRegistry",
+      "fully_qualified_name": "project/contracts/MerkleRegistry.sol:MerkleRegistry",
+      "compiler": "0.8.34+commit.80d5c536",
+      "evm_version": "osaka",
+      "optimizer": {
+        "enabled": false
+      },
+      "constructor_arguments": "",
+      "source_sha256": "7d8c09f8f782d45ba51bd80d85b023cacb225b2033ce0cc99b7d079f1abfe4bc",
+      "standard_input": "MerkleRegistry.standard-input.json",
+      "standard_input_sha256": "1733cce29740daf71608c9238aafebb5dda4765a3676fec265392db01cc830a5",
+      "local_source_artifact_build_output_match": true,
+      "runtime_bytecode_sha256": "6b0b3bd3882c4e5a170b3a73dd44d990fb49445c02c33896dacce6d35cf77c86",
+      "live_deployed_bytecode_match": "not_checked"
+    }
+  ],
+  "provenance": {
+    "generated_at_utc": "2026-12-04T03:29:24.867494+00:00",
+    "invocation": [
+      "D:\\VirtualEnvs\\msbd5017\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "source-verification-preparation"
+    ],
+    "git_head": "637bfb7ea6f313187bf955a586faf973b57bcfa1",
+    "git_head_scope": "Reference only; implementation fingerprint includes uncommitted source bytes",
+    "implementation": {
+      "sha256": "63e990e69344e1ff9e3960830f4106e1ed6816ad8f947e5faa5501b3afebe025",
+      "hash_input": "sorted relative filename, NUL, 8-byte big-endian byte length, raw bytes",
+      "files": [
+        {
+          "path": "audit_ext/__main__.py",
+          "sha256": "b7efce44dc9ce5af03ef281d100cd8dc430dc60a5c0f454b43246e0348ce566e"
+        },
+        {
+          "path": "audit_ext/audit.py",
+          "sha256": "c5c86b24253bb60b12671d5bb3a97dbbe39ba1a42c343f9f0dbd14f61860f036"
+        },
+        {
+          "path": "audit_ext/candidate.py",
+          "sha256": "342aea19d81882dbc4425fc1c7480ee4227a54ca4cf2196cfa46ff1ede2f67be"
+        },
+        {
+          "path": "audit_ext/common.py",
+          "sha256": "c845502bf142bac392d11175da7dae4806098711b26810f97e8406b967ddbc4e"
+        },
+        {
+          "path": "audit_ext/execution_lag.py",
+          "sha256": "5553bd4d0c0f814f1b9b926edbe680615fc031da56588735c573bccbcb05d7f7"
+        },
+        {
+          "path": "audit_ext/precision_policy.json",
+          "sha256": "9ab5df0942e4bc2b55ebf5953020199b02f62b5766ca1143055197f7f3c1c406"
+        },
+        {
+          "path": "audit_ext/provenance.py",
+          "sha256": "8ae014fc8d5ffc1b3926b44d9b5e5352efa7d25b1c4e79af8f72fc3e49c7e18f"
+        },
+        {
+          "path": "audit_ext/regression.py",
+          "sha256": "68fe734bf3b27c62740bcf5c2c09cb5757c5ff1cb26b37d5eb3f942d8e04fef0"
+        },
+        {
+          "path": "audit_ext/replay.py",
+          "sha256": "60fc36f0362e2d197bf3df7e9b12471964bc78980d35868086f384021d00d979"
+        },
+        {
+          "path": "audit_ext/schema.py",
+          "sha256": "e56b9ab8c9a9bddc20245bb72123b97c190d1391fe6ed646653a2d6d0efd8770"
+        },
+        {
+          "path": "audit_ext/schemas.json",
+          "sha256": "7853d19fbdf96556fc152e4e9f7be520ce7a893e511112cafe34650a56c23add"
+        },
+        {
+          "path": "audit_ext/semantic.py",
+          "sha256": "931fca741aee2771d2b4ff5751ecce6a9ed0bc2da3f70d3bf1f6140b397be158"
+        },
+        {
+          "path": "audit_ext/semantic_policy.json",
+          "sha256": "57a6cb5a3439d890f4965be58fe9dc9105a730a090ae92d543ae7bf0afc7f493"
+        },
+        {
+          "path": "audit_ext/tamper_matrix.py",
+          "sha256": "094a8abbd3dc5e2d77aa214440283d2cef545fac5850cedd1c84ee7d1c8e6099"
+        },
+        {
+          "path": "audit_ext/tests/test_candidate.py",
+          "sha256": "117db8f64871b4752557e9fbc021df8bf74911f024bfffbf1ab2e523bbdd51b1"
+        },
+        {
+          "path": "audit_ext/tests/test_cli.py",
+          "sha256": "e8d213bc8efb6607585ba9ccd23e8899cd3a621b0100f2b5bfe8ec5196d2222c"
+        },
+        {
+          "path": "audit_ext/tests/test_execution_lag.py",
+          "sha256": "ffe0e8fdbb8e2610e1bfc9d445ea2c1526105875326f600eaa2f6ab81f1fa07d"
+        },
+        {
+          "path": "audit_ext/tests/test_matrix.py",
+          "sha256": "187dc8900012a88f441c2db0f7533a8ed92c08712bcfc81bef8fc4f4dd0bdc6c"
+        },
+        {
+          "path": "audit_ext/tests/test_portability.py",
+          "sha256": "b6922dd60f9ba83c54d94ddd463fe636d4a0276b04a15a0e9b9f39cb74b2e0f6"
+        },
+        {
+          "path": "audit_ext/tests/test_replay.py",
+          "sha256": "73d48ba5154cb3383acf72301926cb616a51aee71bed8dd86fff50f7a5d8d684"
+        },
+        {
+          "path": "audit_ext/tests/test_schema.py",
+          "sha256": "3e71ba868ccce94324bfd5c8cbad9eb6422e1b6c6fa1367f22afa86e203f00e9"
+        },
+        {
+          "path": "audit_ext/tests/test_semantic.py",
+          "sha256": "f49c745717f60c2e27e9f5c4ea157965938e12beb7e32580cfcbf00d7cec5610"
+        },
+        {
+          "path": "audit_ext/tests/test_validation.py",
+          "sha256": "04664ee788e4e9b572c1abaf6301c0ce2facf4731809b1d5349bd558c83c561c"
+        },
+        {
+          "path": "audit_ext/validate.py",
+          "sha256": "a1e848c672402c7f6fb0ca5ae67ff8114addd3e7480e9fbb68bd2489d31ef63a"
+        },
+        {
+          "path": "onchain/contracts/DigestRegistry.sol",
+          "sha256": "d808c3f9daaaff09319c724d642f656209511f0a93fccd896bad40e00b241d4c"
+        },
+        {
+          "path": "onchain/contracts/MerkleRegistry.sol",
+          "sha256": "7d8c09f8f782d45ba51bd80d85b023cacb225b2033ce0cc99b7d079f1abfe4bc"
+        },
+        {
+          "path": "onchain/hardhat.config.ts",
+          "sha256": "aaf2967ac71626487e56176ea738703fe471adce00fd171788ab1117550bdb76"
+        },
+        {
+          "path": "onchain/package.json",
+          "sha256": "12c426814ece803b33f99bee6fe5e15b85c1fe723efa573b37545e14836cc7b6"
+        },
+        {
+          "path": "onchain/scripts/deploy-and-register.ts",
+          "sha256": "ef26d2b66e585c69ae4510ebd61758ec0d49c8f72d0f8f910343149d1d1d2b57"
+        },
+        {
+          "path": "onchain/scripts/deploy-merkle-registry.ts",
+          "sha256": "6c515dde93dd670eb04d65e5358a9e7540d85004fb7a115c77fab63c1afaaad6"
+        },
+        {
+          "path": "onchain/scripts/deploy-registry.ts",
+          "sha256": "0f6730de5ac62c9e72839f58e193d24c0dce4edc7d6feeb40ad7d02b9f5f3818"
+        },
+        {
+          "path": "onchain/scripts/gas-comparison.ts",
+          "sha256": "7e0f536b73f28413b7a0b40584dbbe0f5abbda5b4374e281e3a959ca062d2402"
+        },
+        {
+          "path": "onchain/scripts/register-digest.ts",
+          "sha256": "83b8341ce0864d7e38c297c5647c2f1420d2eeafdc500fbae20ffd51e893f3e0"
+        },
+        {
+          "path": "onchain/scripts/register-merkle-root.ts",
+          "sha256": "55855760cb403d02c1abc3a464511c98b7548e66be41da61e45e8708a34172cb"
+        },
+        {
+          "path": "onchain/test/DigestRegistry.ts",
+          "sha256": "f5ca4cb3267d55b98e8b44cfd4982205b2b332277969e25c8331aebe68dfb292"
+        },
+        {
+          "path": "onchain/test/MerkleAppend.ts",
+          "sha256": "fab9bee3aae3ccbf2a115249a67d902c15edc0a5d89b9b10262eba18629f88d4"
+        },
+        {
+          "path": "onchain/test/MerkleRegistry.ts",
+          "sha256": "bfde22c66b5994095b6fba6964316079bd69e1c2243d85021a5b78f5b1839366"
+        }
+      ],
+      "excluded": [
+        "audit_ext/evidence",
+        "documentation",
+        "dependencies",
+        "secrets"
+      ]
+    },
+    "frozen_engine_sha256": "1dbb8cdb9c1bb385b2f440eeb18c60be8ac91d3c068baa615adaebf7bdde8d51",
+    "precision_policy_sha256": "9ab5df0942e4bc2b55ebf5953020199b02f62b5766ca1143055197f7f3c1c406",
+    "environment": {
+      "python": "3.12.4",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "pydantic": "2.14.3",
+      "web3": "7.16.0"
+    },
+    "independent_machine_execution": "not_verified"
+  },
+  "scope": "Existing cached compiler input/output, current source, ABI and artifacts checked locally. No compiler execution or live RPC check; no explorer submission. Exact deployment source verification remains pending.",
+  "publication": "not_authorized_not_submitted",
+  "broadcast": "none"
+}

@@ -1,0 +1,32 @@
+{
+  "language": "Solidity",
+  "settings": {
+    "evmVersion": "osaka",
+    "outputSelection": {
+      "*": {
+        "": [
+          "ast"
+        ],
+        "*": [
+          "abi",
+          "evm.bytecode.linkReferences",
+          "evm.bytecode.object",
+          "evm.bytecode.opcodes",
+          "evm.bytecode.sourceMap",
+          "evm.deployedBytecode.immutableReferences",
+          "evm.deployedBytecode.linkReferences",
+          "evm.deployedBytecode.object",
+          "evm.deployedBytecode.opcodes",
+          "evm.deployedBytecode.sourceMap",
+          "evm.methodIdentifiers"
+        ]
+      }
+    },
+    "remappings": []
+  },
+  "sources": {
+    "project/contracts/DigestRegistry.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @title DigestRegistry\n/// @notice Append-only public registry for 32-byte commitments.\n/// @dev No owner, no fees, no upgrade path. A digest can be registered once;\n///      the registrant and block metadata are stored permanently.\ncontract DigestRegistry {\n    struct Entry {\n        uint64 timestamp;\n        uint64 blockNumber;\n        address registrant;\n        string label;\n    }\n\n    mapping(bytes32 => Entry) private _entries;\n\n    event DigestRegistered(\n        bytes32 indexed digest,\n        address indexed registrant,\n        string label,\n        uint64 timestamp\n    );\n\n    error EmptyDigest();\n    error AlreadyRegistered(bytes32 digest);\n\n    function register(bytes32 digest, string calldata label) external {\n        if (digest == bytes32(0)) revert EmptyDigest();\n        if (_entries[digest].timestamp != 0) revert AlreadyRegistered(digest);\n\n        _entries[digest] = Entry({\n            timestamp: uint64(block.timestamp),\n            blockNumber: uint64(block.number),\n            registrant: msg.sender,\n            label: label\n        });\n\n        emit DigestRegistered(digest, msg.sender, label, uint64(block.timestamp));\n    }\n\n    function exists(bytes32 digest) external view returns (bool) {\n        return _entries[digest].timestamp != 0;\n    }\n\n    function get(bytes32 digest) external view returns (Entry memory) {\n        return _entries[digest];\n    }\n}\n"
+    }
+  }
+}

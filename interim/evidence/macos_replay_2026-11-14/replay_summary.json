@@ -1,0 +1,79 @@
+{
+  "schema": "msbd5017.second_machine_replay.v1",
+  "date": "2026-11-14",
+  "machine": {
+    "os": "macOS 26.6.2 (25G83)",
+    "arch": "arm64",
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "web3": "7.16.0",
+    "node": "v22.22.2",
+    "npm": "10.9.7"
+  },
+  "bundle": {
+    "file": "audit_bundle_v3.zip",
+    "sha256": "bcb5160fc652110339982bffd061a94cdf8d86e40e24e87992a004c7418e5221",
+    "matched_published": true
+  },
+  "checks": {
+    "in_place_replay": {
+      "records_passed": 64,
+      "records_total": 64,
+      "tamper_cases_detected": 6,
+      "tamper_cases_total": 6
+    },
+    "manifest_calldata": {
+      "digest": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+      "tx": "0x0cbdbe4813ef47cddf95348f9535d431a8874fb768145193edd1a45c56ab6cfd",
+      "block": 12124523,
+      "matched": true
+    },
+    "registry": {
+      "address": "0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E",
+      "exists": true,
+      "block": 12125188,
+      "label": "msbd5017.manifest.v1",
+      "registrant": "0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350"
+    },
+    "from_scratch_regeneration": {
+      "runs": 64,
+      "window_results": 256,
+      "metrics_identical_at_6dp": 64,
+      "records_with_same_digest": 11,
+      "records_with_different_digest": 53,
+      "csv_byte_identical": 25,
+      "csv_byte_different": 103,
+      "rebuilt_manifest_bytes": 36468,
+      "rebuilt_manifest_sha256": "f11660b5f6cd5ac3b855ca7a292932a0f847e626094efd89466393da0dda27fd",
+      "published_manifest_sha256": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+      "byte_match": false
+    },
+    "contract_tests": {
+      "passing": 6,
+      "local_register_gas": 93962,
+      "exit_code": 0
+    }
+  },
+  "difference_cause": {
+    "column": "drawdown",
+    "kinds": [
+      "negative zero printed as -0.0000000000 versus 0.0000000000",
+      "one unit in the tenth decimal place (1e-10)"
+    ],
+    "explanation": "Cross-CPU/BLAS floating-point output. Metrics are fixed-point text at six decimals and are unaffected; CSV files print floats directly."
+  },
+  "conclusion": {
+    "numeric_reproduction": "pass",
+    "byte_reproduction": "fail across platforms, pass on the same platform",
+    "original_commitment_overwritten": false
+  },
+  "evidence_files": {
+    "verify_mac.log": "c7d358ef2ac80bb66ae68d5c1e7fe855a51902540a0ff6fc0283184288a25f98",
+    "regen_mac.log": "3c89210c5e841a3dd601cdf02c3847f743d7508220f3739d2079859109a1e4ac",
+    "hardhat_test.log": "a91282505736792760b765b287038bfafa1469801770872242d1960243e090f8",
+    "MSBD5017_复现验收回执_macOS.docx": "b8633058c3f8e92edd3d40398e29e65a7593b8f9f047518e2e401b9092fb362f",
+    "MSBD5017_Trade1_Reproduction_Guide_macOS_已填写.docx": "9d1d2fa31c3113f630e335dab8ef21954bcfca4c24c8b70273c445c1d618e27f",
+    "回传材料说明.md": "915fe22bcb80f6a703dd15117e99e714a6787eb6a313049be3074d19471a87a0"
+  }
+}

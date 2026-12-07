@@ -1,0 +1,122 @@
+{
+  "schema": "msbd5017.local_audit_validation.v1",
+  "validation_date": "2026-11-13",
+  "record_schema": "msbd5017.backtest_run.v3",
+  "code_fingerprint_sha256": "1dbb8cdb9c1bb385b2f440eeb18c60be8ac91d3c068baa615adaebf7bdde8d51",
+  "previous_snapshot": {
+    "path": "results/pre_log_commitment_v2.zip",
+    "sha256": "19e731006e46ed45c6011da809082a59c856242a0fce4118c741bb736cc02c63"
+  },
+  "manifest": {
+    "path": "results/manifest_v1.json",
+    "sha256": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+    "n_records": 64,
+    "scope": "all 64 record digests, both CSV artifact digests per run, code and data fingerprints, and summary.csv digest",
+    "anchor_mode": "one zero-value Sepolia transaction carrying this 32-byte digest to a public burn address, plus the same digest registered in an ownerless DigestRegistry contract"
+  },
+  "chain_anchor": {
+    "tx": "0x0cbdbe4813ef47cddf95348f9535d431a8874fb768145193edd1a45c56ab6cfd",
+    "block_number": 12124523,
+    "block_hash": "0x5cb81f932875af30cbc4ea209891aded51a83e288f721e94ba0a673eb299ff6f",
+    "block_timestamp": 1794555456,
+    "from": "0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350",
+    "to": "0x000000000000000000000000000000000000dEaD",
+    "value_wei": 0,
+    "digest": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+    "status": 1,
+    "gas_used": 17048,
+    "receipt": "results/anchors/manifest_v1.anchor.json",
+    "explorer": "https://sepolia.etherscan.io/tx/0x0cbdbe4813ef47cddf95348f9535d431a8874fb768145193edd1a45c56ab6cfd"
+  },
+  "registry": {
+    "contract": "DigestRegistry",
+    "address": "0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E",
+    "chain_id": 11155111,
+    "deployer": "0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350",
+    "digest": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+    "label": "msbd5017.manifest.v1",
+    "deploy": {
+      "tx": "0xac8adf3df1d09730cccf024bc767548827108a84037185c78838ef3260cad33b",
+      "block_number": 12125187,
+      "gas_used": 4845716
+    },
+    "register": {
+      "tx": "0x171978015c652e279de779381706bb703f8f52d7841f479f4d6e44998e9e1477",
+      "block_number": 12125188,
+      "block_timestamp": 1794563508,
+      "gas_used": 352022
+    },
+    "runtime_code_bytes": 3000,
+    "runtime_code_matches_artifact": true,
+    "receipt": "onchain/deployments/sepolia.json",
+    "source_unverified_on_explorer": true,
+    "explorer": "https://sepolia.etherscan.io/address/0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E"
+  },
+  "frozen_environment": {
+    "path": "D:\\VirtualEnvs\\msbd5017",
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "web3": "7.16.0",
+    "policy": "All generation, verification, and chain operations run only in this environment."
+  },
+  "checks": {
+    "offline_unittest_passed": 34,
+    "offline_unittest_failed": 0,
+    "engine_contract": "passed",
+    "strategy_constraints_and_no_lookahead": "passed",
+    "records_recomputed_and_verified": 64,
+    "primary_window_csvs_verified": 64,
+    "full_panel_logs_verified": 64,
+    "full_panel_rows_per_log": 5282,
+    "summary_rows_exactly_unchanged": 256,
+    "metric_sets_exactly_unchanged": 64,
+    "primary_window_csvs_byte_identical_to_v2": 32,
+    "primary_window_csvs_numerically_identical_to_v2": 64,
+    "v2_byte_differences": "signed zero in cash plus one last-decimal nav rounding in stop-loss runs; max absolute difference 1e-10",
+    "frozen_environment_byte_identical_replay": 64,
+    "replay_equivalence_rule": "dates, holdings, flags, and risk events must match exactly; floats compared at rtol/atol 1e-9 only when saved bytes differ",
+    "tolerance_replay_tests": "4e-10 change accepted as rounding noise; 1e-6 change rejected",
+    "fresh_directory_separate_process_records_verified": 64,
+    "manifest_covers_records": 64,
+    "manifest_verification": "clean tree accepted; appended byte to one log rejected at build; wrong external digest rejected",
+    "manifest_anchor_preview": "local verification only; no key read, no RPC call, no transaction",
+    "externally_supplied_digest_cli": "matching accepted; mismatching rejected",
+    "anchor_selection_offline_tests": "passed with network and environment access forbidden",
+    "anchor_cli_real_record_preview": "blocked by local permission classifier; not retried",
+    "read_only_rpc_preflight": "2026-11-13; chain_id 11155111; block 12123478; no key material read",
+    "manifest_anchor_confirmed": "2026-11-13; chain_id 11155111; block 12124523; value 0; calldata equals manifest digest; receipt status 1",
+    "actual_transactions_broadcast": 3,
+    "anchor_transactions_broadcast": 1,
+    "registry_transactions_broadcast": 2,
+    "anchor_receipts_present": 1,
+    "registry_deployment_confirmed": "2026-11-13; chain_id 11155111; block 12125187; runtime code byte-identical to compiled artifact; contract responds to exists and get",
+    "registry_registration_verified": "2026-11-13; block 12125188; exists(digest) true; registrant 0xfc49...C350; label msbd5017.manifest.v1; block and timestamp match the receipt"
+  },
+  "representative_records": [
+    {
+      "run_id": "buy_and_hold_SPY__lag1__cost5p0000",
+      "sha256": "49d7f23132fbb8fdd55864664f9505eb393603963c87633838ae8e22ca75c8cb"
+    },
+    {
+      "run_id": "equal_weight_monthly__lag1__cost5p0000__stop10p0_cd20",
+      "sha256": "1390e971832531c6e34512fb0cfe206d969925cd650436a4e46c3608767e42ff"
+    },
+    {
+      "run_id": "tsmom_12m__lag1__cost5p0000",
+      "sha256": "2370baf388e5f385f76330cc331a26530e218b25a629f37a22f0af01cc05baa1"
+    }
+  ],
+  "limitations": [
+    "This JSON is a local diagnostic summary, not independently anchored evidence.",
+    "Fresh-directory verification used the same physical machine and the same frozen environment.",
+    "The v2 snapshot comparison is numeric, not byte-level, for 32 of 64 primary-window CSVs.",
+    "Earlier chain verification tests used mock RPC responses; the manifest anchor itself was verified against Sepolia RPC.",
+    "The anchor establishes that the manifest existed by the anchor block; it does not prove data accuracy or code correctness.",
+    "Individual run-record digests are bound to the anchored manifest rather than anchored separately.",
+    "Both on-chain commitments record only a 32-byte digest and its metadata; neither proves the accuracy of the underlying data or code.",
+    "Sepolia charged far more gas for state creation than the local simulated chain: 352,022 versus 93,962 for the same registration bytecode, so the registry is economically heavier than the calldata anchor.",
+    "The deployed contract source is not verified on Etherscan; the exact source, ABI and a runtime-code comparison are provided in the package.",
+    "A real second-machine audit remains pending."
+  ]
+}

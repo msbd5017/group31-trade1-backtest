@@ -1,0 +1,15 @@
+{
+  "index": 12,
+  "leaf": "49d7f23132fbb8fdd55864664f9505eb393603963c87633838ae8e22ca75c8cb",
+  "proof": [
+    "744a98d1c4ebc9b986932534de14b9b5a98856200f8be6a340ba1e7581abb523",
+    "c60776fc1820d33e3ab015c3dcdff2827594fc53357ee2c8e3c090cdccaffc5f",
+    "9b4713e5a2afda292f2399f8bc6ba0c00ed4af80e8d63bf4ec44d0dfcbf24910",
+    "967361a5cb19f21c82aa42f9de6739c9bef8d0021c5f041e5be54a43174f9383",
+    "34bbf8c8ba0d3fca939b613b41b3c46918a00528aad9d880f61cd2a8d25ebb4b",
+    "86d0d3aac1643f88ab742d78da4e522c15c3e657c70da8dfee4e934761ab25f9"
+  ],
+  "root": "10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5",
+  "run_id": "buy_and_hold_SPY__lag1__cost5p0000",
+  "schema": "msbd5017.merkle_proof.v1"
+}

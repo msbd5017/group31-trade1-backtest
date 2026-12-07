@@ -1,0 +1,14 @@
+{
+  "schema": "msbd5017.manifest_anchor_receipt.v1",
+  "manifest": "results/manifest_v1.json",
+  "chain_id": 11155111,
+  "from": "0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350",
+  "tx": "0x0cbdbe4813ef47cddf95348f9535d431a8874fb768145193edd1a45c56ab6cfd",
+  "digest": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+  "block_number": 12124523,
+  "block_hash": "0x5cb81f932875af30cbc4ea209891aded51a83e288f721e94ba0a673eb299ff6f",
+  "block_timestamp": 1794555456,
+  "gas_used": 17048,
+  "effective_gas_price_wei": 1500000017,
+  "status": 1
+}

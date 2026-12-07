@@ -1,0 +1,290 @@
+================================================
+MSBD5017 第二台设备独立复现日志（macOS）
+================================================
+日期      : 2026-11-14 12:41:37 HKT
+机器架构  : arm64
+系统版本  : macOS 26.6.2 (25G83)
+Python    : 3.12.4
+NumPy     : 1.26.4
+pandas    : 2.2.2
+web3      : 7.16.0
+交付包SHA : bcb5160fc652110339982bffd061a94cdf8d86e40e24e87992a004c7418e5221
+预期SHA   : bcb5160fc652110339982bffd061a94cdf8d86e40e24e87992a004c7418e5221
+
+===== 检查 A：就地重算 =====
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost0p0000.json  6915ccf12a8ca4ff52e887a1ec7456e1726e5cf35ab601ba829e769702d742bf，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost0p0000__stop10p0_cd20.json  1927789c70a90aa4bb2e80a5125244b91172b95e2cf61e70441fddd49f7c8598，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost0p0000__stop15p0_cd20.json  1dfdc08e84578c61c0750335a0ce9a6555eec4e4b5893026d4cc41c924b91466，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost0p0000__stop20p0_cd20.json  5ace4eb7c88e7517d5a5edfb19854409594cb4108d2cf9ab5eb815fd570c858a，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost10p0000.json  a85d2166a9dec8f7fddb2a89c999d0ecd6baa7eaff7cf5f48e2fbf210fd58446，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/buy_and_hold_SPY__lag1__cost10p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/buy_and_hold_SPY__lag1__cost10p0000.csv
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost10p0000__stop10p0_cd20.json  26bcbb55065168d87cb82864d65aa0de63cec08ad5974962cadc61a5eee6f108，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/buy_and_hold_SPY__lag1__cost10p0000__stop10p0_cd20.csv
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost10p0000__stop15p0_cd20.json  e5cece5a8f6eb6abcb03bd0aee59cc036c6954c28bbf9ed4df20f1ee973f9515，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/buy_and_hold_SPY__lag1__cost10p0000__stop15p0_cd20.csv
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost10p0000__stop20p0_cd20.json  2eebca5d5cca4c709a7d93e273e0102696e35023d40fb45d48802d909c18121b，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost25p0000.json  841ff07e46f8afea00d37412328143a161b4b8b4c57af42dd3f9fac5dee7da14，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost25p0000__stop10p0_cd20.json  0e897ee40604c1e93e40e15782fc8397d93a7f729a067833c85670b2bb02e7a6，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/buy_and_hold_SPY__lag1__cost25p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/buy_and_hold_SPY__lag1__cost25p0000__stop10p0_cd20.csv
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost25p0000__stop15p0_cd20.json  9edbe56792bccaa488ae273bce73fa30d06553bfa136c51fc3b9e996b9be86a7，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost25p0000__stop20p0_cd20.json  20f615d65725edd8197bb4dc732e11511cd5609c51b28010bc07f3d1dcdf09da，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost5p0000.json  49d7f23132fbb8fdd55864664f9505eb393603963c87633838ae8e22ca75c8cb，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost5p0000__stop10p0_cd20.json  744a98d1c4ebc9b986932534de14b9b5a98856200f8be6a340ba1e7581abb523，仅本地校验
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost5p0000__stop15p0_cd20.json  a5a50ca567bffd8e384c2a206e4f9460ec6b952b0e35fb4525fbf20bb84eae1e，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/buy_and_hold_SPY__lag1__cost5p0000__stop15p0_cd20.csv
+记录与日志复现通过  buy_and_hold_SPY__lag1__cost5p0000__stop20p0_cd20.json  1304e20f334d5ffaf479b942459f9c9632bfcbea5b78eba075ed67378d528912，仅本地校验
+记录与日志复现通过  equal_weight_monthly__lag1__cost0p0000.json  a62ba772a6b5c435bcf54d607d43650473cb62d9395d989f6bf809c46a44555d，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost0p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost0p0000.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost0p0000__stop10p0_cd20.json  bcd50aa7963e17b8911e1dc1b2b2cc7d99868c2ea103de4ca0a001d37d4618be，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost0p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost0p0000__stop10p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost0p0000__stop15p0_cd20.json  b56fc7694a43789b2147b2a50fb9b9948153c0af38202971b2358966f4aab124，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost0p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost0p0000__stop15p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost0p0000__stop20p0_cd20.json  def4bb00cb4589500f952e380207b6a2fb5cb23e6d06e386fc54e552326ba101，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost0p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost0p0000__stop20p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost10p0000.json  583400ead0bb838b76610be2d0133af40623194f8677b961494d97e47b2c968d，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost10p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost10p0000.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost10p0000__stop10p0_cd20.json  78e439bae9d4757b2aafd80f98788f247384c01646b4fbe2f0fda1d7409316f9，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost10p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost10p0000__stop10p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost10p0000__stop15p0_cd20.json  24c0d1edfa3ee9eeb013ea4e11fe29dd3bec88551f381221f1d764cbe7f146f1，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost10p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost10p0000__stop15p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost10p0000__stop20p0_cd20.json  9f45fc9966cd5fc77122024ea6c6b70dd99919209046cd48d68e49d89b4832f4，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost10p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost10p0000__stop20p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost25p0000.json  d21f2e179b58780dd70df0d510635f73bb4cc0cfc2be9007de3bf2b7f748e301，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost25p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost25p0000.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost25p0000__stop10p0_cd20.json  ee2a3bc1f658834f76b3807cc3cf7d6d8ea88f56119406f8365870d2eaa8bfd6，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost25p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost25p0000__stop10p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost25p0000__stop15p0_cd20.json  4c4e432d23f2c6b2bbc5d15752dad22dd2d42ddb2fa6cda79a0ccd6878df0c76，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost25p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost25p0000__stop15p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost25p0000__stop20p0_cd20.json  c8425f46150d5658513c9f3f62514cf08211e327f148b94b3517225841e11e4d，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost25p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost25p0000__stop20p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost5p0000.json  62260cde2eb7ec396cfa9bbce54c4f735d41606afe226aab75250bb4467a56d6，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost5p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost5p0000.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost5p0000__stop10p0_cd20.json  1390e971832531c6e34512fb0cfe206d969925cd650436a4e46c3608767e42ff，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost5p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost5p0000__stop10p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost5p0000__stop15p0_cd20.json  7f27d40be3edc59a8ce5a5611cdadfe8fbba989c621dddcc24d1d3ce94554bd9，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost5p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost5p0000__stop15p0_cd20.csv
+记录与日志复现通过  equal_weight_monthly__lag1__cost5p0000__stop20p0_cd20.json  83bb3c19ed06757de75f401c5b870ebab2f3afe09414ceca1ca688dfccb4375e，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/equal_weight_monthly__lag1__cost5p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/equal_weight_monthly__lag1__cost5p0000__stop20p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost0p0000.json  521d5bd7001a9e83af51a5fa8b2688db76ba3182508d40209d62b8422ae0edd0，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost0p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost0p0000.csv
+记录与日志复现通过  inverse_volatility__lag1__cost0p0000__stop10p0_cd20.json  3835c7b44b8f0e30ef0cc53d3f61a1366b89bfab99c30f161c27e782b873a5d0，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost0p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost0p0000__stop10p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost0p0000__stop15p0_cd20.json  c7256a85cc68962bef84acc2cb5205d63619848a74e439d19054f7792b3ac7ea，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost0p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost0p0000__stop15p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost0p0000__stop20p0_cd20.json  cb2b48228f4bac41d1b6e8bbb82d5dccfd5687d0d0f185a7e02ca31232ae7205，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost0p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost0p0000__stop20p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost10p0000.json  ba9cf7bb7f2b3f25bdd5658fe71ec158b7351d5d0457f873770cfda2484638f2，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost10p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost10p0000.csv
+记录与日志复现通过  inverse_volatility__lag1__cost10p0000__stop10p0_cd20.json  53bb8f660c2590a49a7b72c5b5064651a2519b70bf3b73dc9f9e0a59415ddf91，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost10p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost10p0000__stop10p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost10p0000__stop15p0_cd20.json  557f1e6a72be370221689a3b562370ab60c37acafc123d657c9f7f9311fcc5de，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost10p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost10p0000__stop15p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost10p0000__stop20p0_cd20.json  9ae8aca1adc164ae50e796bd251ce4cdb8cee28750245da41b418eae979a8c55，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost10p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost10p0000__stop20p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost25p0000.json  8ba02bb31fd445a3892eb399e4fcc4162626fa5500a585707a0a9b07a10c92f3，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost25p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost25p0000.csv
+记录与日志复现通过  inverse_volatility__lag1__cost25p0000__stop10p0_cd20.json  e2e5fadc54d87c83c7bf1b727e2bb864fa40f1798dc1fa4519369e78e0efcbcc，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost25p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost25p0000__stop10p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost25p0000__stop15p0_cd20.json  5c575e7fbf5417c26afeb5a4c673b00a6dc8333cc6e2aa41ba094dfed2ce152e，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost25p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost25p0000__stop15p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost25p0000__stop20p0_cd20.json  9ec01c9da5beb136ccad5d522b5af218c5634421bf2886fad413563b7d871f46，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost25p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost25p0000__stop20p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost5p0000.json  2111a878da211b7930472cb941d0b6f93e3da4c084a230501596b591695a3ced，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost5p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost5p0000.csv
+记录与日志复现通过  inverse_volatility__lag1__cost5p0000__stop10p0_cd20.json  6eccdd175fcc2f2d4bcbf8a556cb1203e0fd7496f1b5a2d9a567132666ebaa88，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost5p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost5p0000__stop10p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost5p0000__stop15p0_cd20.json  06577f1fb9f70e2d74805ee34c44d2e5354f56df34495a87bf273414322464e4，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost5p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost5p0000__stop15p0_cd20.csv
+记录与日志复现通过  inverse_volatility__lag1__cost5p0000__stop20p0_cd20.json  8f61e93b7865c74767ea98f79517d07ecc82ac73fe4df2d6f89973672b4cfaad，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/inverse_volatility__lag1__cost5p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/inverse_volatility__lag1__cost5p0000__stop20p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost0p0000.json  cd1bd94f761e92a2a2bdc536e29f36adaca10c8fa3d59cdae55bd62963c0dbe1，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost0p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost0p0000.csv
+记录与日志复现通过  tsmom_12m__lag1__cost0p0000__stop10p0_cd20.json  29533d009cf42f85bfe22f66f5f469b9b309f060c8487007e56dd21268abdc7e，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost0p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost0p0000__stop10p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost0p0000__stop15p0_cd20.json  3078d7afa19a3758ac70a4caee1f08b239679e5c866545cdb4384825f1a7651d，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost0p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost0p0000__stop15p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost0p0000__stop20p0_cd20.json  f4a4488a05f45b653445fbed19e2e07d45519d5d06239928d75e09feee0ff0ba，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost0p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost0p0000__stop20p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost10p0000.json  fc992f64267e3f711ec8d0f6900f65f8bf5605f1ab36616fd5435a656114cbed，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost10p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost10p0000.csv
+记录与日志复现通过  tsmom_12m__lag1__cost10p0000__stop10p0_cd20.json  1798484e5402a18c82cc8e75a017e7f5fb1056848b15ba615bfce4716a486ddd，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost10p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost10p0000__stop10p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost10p0000__stop15p0_cd20.json  9a1f2790a34fbd8ac7c00137d19509eaaa64e552e1e9eee7ffe5ac0a63b59609，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost10p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost10p0000__stop15p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost10p0000__stop20p0_cd20.json  d8f9829aa624fab896a59ebfd0acc39ed69edb3db6ce3e5d758905bf50b55d93，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost10p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost10p0000__stop20p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost25p0000.json  0dfdffe2a20e49be8572cb8e598c61abcf7243509b073fc13391c052f273f0c4，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost25p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost25p0000.csv
+记录与日志复现通过  tsmom_12m__lag1__cost25p0000__stop10p0_cd20.json  52dea2e3d661921f4d0554084088295c3ee2e6e09c6e7eb3920c79f654ea76fa，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost25p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost25p0000__stop10p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost25p0000__stop15p0_cd20.json  4e3e54fc62119fdb0d39c43a63bb0abfaddfae2fc6b8562653fdb67458499cf4，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost25p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost25p0000__stop15p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost25p0000__stop20p0_cd20.json  d69a69bcf477cfd0f26015a64c9d22771bc7807183b58f34342f31e73d165fca，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost25p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost25p0000__stop20p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost5p0000.json  2370baf388e5f385f76330cc331a26530e218b25a629f37a22f0af01cc05baa1，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost5p0000.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost5p0000.csv
+记录与日志复现通过  tsmom_12m__lag1__cost5p0000__stop10p0_cd20.json  48ba6b8be94dfa8ac70756d578f6a8652c9bdaabcfc809791e8277104f9e0e51，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost5p0000__stop10p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost5p0000__stop10p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost5p0000__stop15p0_cd20.json  5ff3258545ab3534d52700732f3737e0b31e6104e2972941bd0465c8c23d9e9e，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost5p0000__stop15p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost5p0000__stop15p0_cd20.csv
+记录与日志复现通过  tsmom_12m__lag1__cost5p0000__stop20p0_cd20.json  7553f9e00b0304efa544e91573dab918a1550ac4c9741b92c8052be025f59b7d，仅本地校验
+  重放数值一致（rtol/atol 1e-09），字节不同：results/daily/tsmom_12m__lag1__cost5p0000__stop20p0_cd20.csv
+  重放数值一致（rtol/atol 1e-09），字节不同：results/logs/tsmom_12m__lag1__cost5p0000__stop20p0_cd20.csv
+
+篡改演示：buy_and_hold_SPY__lag1__cost0p0000.json，正式文件未修改
+  绩效指标: MATCH=False  981a14f44622ea7fda7b9eeda21a9adf816a8318f4395df27c3acd6a9ce13109
+  成本参数: MATCH=False  2ecb74b7cc96a3ea087c431aa1743007785a72763c20a4454092c33b40a0be37
+  数据指纹: MATCH=False  8a2b6065ca9cc9eaa46729fa03c979e6b70a68c96c7b3c390dc90e9410ae175a
+  策略参数: MATCH=False  f11f30c80dd6412343cd32faaa8e8f5ce6a12cccea4a18b84e0def66787e7ad8
+  执行日志承诺: MATCH=False  736acab2120d720dac4accf50ae0033e24addf6ffb5d98056c93f1f8ac187d8a
+  止损参数: MATCH=False  279fab0fb571d3beda6060891aa3f7f464e846f58b7c7bc0e0e7b7d0e05015b8
+本地重算不等于历史真实性；历史承诺须由独立保存的原摘要或原交易哈希固定。
+退出码=0
+
+===== 检查 B-1：manifest 与 calldata 交易 =====
+manifest 校验通过  8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692，链上已核对
+
+===== 检查 B-2：合约登记状态 =====
+RPC       https://ethereum-sepolia-rpc.publicnode.com
+chain id  11155111
+digest    8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692
+calldata anchor  tx 0x0cbdbe4813ef47cddf95348f9535d431a8874fb768145193edd1a45c56ab6cfd block 12124523
+deployment  0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E (from onchain/deployments/sepolia.json)
+已登记
+registrant  0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350
+block       12125188
+timestamp   1794563508
+label       msbd5017.manifest.v1
+
+===== 检查 D：合约测试（本地模拟链）=====
+node: v22.22.2  npm: 10.9.7
+No contracts to compile
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  DigestRegistry
+    manifest digest: 8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692
+    register gas: 93962
+    ✔ registers the committed manifest digest and exposes the entry
+    ✔ registers the same digest already committed by the calldata anchor
+    ✔ emits DigestRegistered with the sender and label
+    ✔ rejects a zero digest
+    ✔ rejects a duplicate registration
+    ✔ keeps distinct digests independent
+
+
+  6 passing (147ms)
+
+
+6 passing (6 mocha)
+
+
+===== 检查 A 统计 =====
+通过: 64 / 64
+不一致: 0
+篡改演示 MATCH=False: 6 / 6
+CSV 字节不同但数值一致(1e-9): 103
+
+
+==================================================
+7.1 环境与输入记录（原始命令输出）
+==================================================
+$ date
+Sat Nov 14 15:19:51 HKT 2026
+$ uname -m
+arm64
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+$ python -V
+Python 3.12.4
+$ python -m pip show numpy | head -2
+Name: numpy
+Version: 1.26.4
+$ python -m pip show pandas | head -2
+Name: pandas
+Version: 2.2.2
+$ python -c "import web3,sys; print(sys.version.split()[0], web3.__version__)"
+3.12.4 7.16.0
+$ node -v
+v22.22.2
+$ shasum -a 256 ~/Desktop/MSBD5017/audit_bundle_v3.zip
+bcb5160fc652110339982bffd061a94cdf8d86e40e24e87992a004c7418e5221  /Users/lixinya/Desktop/MSBD5017/audit_bundle_v3.zip
+预期: bcb5160fc652110339982bffd061a94cdf8d86e40e24e87992a004c7418e5221
+$ shasum -a 256 results/manifest_v1.json
+8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692  results/manifest_v1.json
+$ cat results/manifest_v1.sha256
+8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692
+
+==================================================
+附录 B  复现日志模板（按模板逐项填写）
+==================================================
+日期：2026-11-14 15:19 HKT
+机器架构：arm64（Apple Silicon）
+系统版本：macOS 26.6.2（25G83）
+Python：3.12.4
+NumPy：1.26.4
+pandas：2.2.2
+交付包 SHA-256：bcb5160fc652110339982bffd061a94cdf8d86e40e24e87992a004c7418e5221（与说明一致）
+检查 A：64 份记录通过 / 失败数量 = 64 / 0，退出码 0
+检查 A：6 类篡改是否全部 MATCH=False = 是，6 / 6
+检查 B：manifest 摘要与链上核对结果 = 8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692，链上已核对（tx 0x0cbd…6cfd，区块 12124523，chain id 11155111，value 0）
+检查 B：合约 exists / get = true（已登记）；registrant 0xfc49a3FFFF36c69Da6f081d6d1389a15Af54C350；block 12125188；timestamp 1794563508；label msbd5017.manifest.v1
+检查 C（可选）：重建后的 manifest 摘要 = f11660b5f6cd5ac3b855ca7a292932a0f847e626094efd89466393da0dda27fd（与原 8531dd…5692 不一致；字节数同为 36468）
+检查 D（可选）：合约测试通过数量 = 6 passing，register gas 93962，退出码 0
+结论：通过（第 1–7 项全部通过，按 7.2 判定核心复现成立）。第 8 项未通过，作为审计发现记录，未使用新摘要覆盖原承诺；第 9 项通过。
+  失败项与原始输出：检查 C 的 64 次重跑输出见 regen_mac.log；差异定位为 drawdown 列的负零与十位小数末位（1e-10），metrics 字段 64/64 逐位相同。

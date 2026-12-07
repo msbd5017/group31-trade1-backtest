@@ -1,0 +1,23 @@
+{
+  "schema": "msbd5017.merkle_deployment.v1",
+  "chain_id": 11155111,
+  "contract": "MerkleRegistry",
+  "address": "0x2ccc1d9914b14299ec6b5916e6951056fd47c20a",
+  "deployer": "0xfc49a3ffff36c69da6f081d6d1389a15af54c350",
+  "root": "10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5",
+  "leaf_count": 64,
+  "depth": 6,
+  "source_manifest_sha256": "8531dd814dc22c008042e030763faa19886fc8026e595767509b4a99b9515692",
+  "label": "msbd5017.merkle.v1",
+  "deploy": {
+    "tx": "0x0755730e1ac8cba5130d17e825d367ca5727ba1a0e19946678c7b72197211f6d",
+    "block_number": 12155290,
+    "gas_used": 7432121
+  },
+  "register": {
+    "tx": "0x8d9c5c5621b2e06709dcbea8b0eaf6096e3d916e809d683b981a88dd9c350b05",
+    "block_number": 12155292,
+    "gas_used": 462964
+  },
+  "block_timestamp": 1794929364
+}
