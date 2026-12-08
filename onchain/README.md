@@ -74,7 +74,7 @@ per-run granularity without touching any frozen artifact:
   (6 sibling hashes + leaf index each).
 - `MerkleRegistry.registerRoot(bytes32 root, uint256 leafCount, string label)` stores
   the root once (leaf count must be a power of two); `rootExists` / `getRoot` query it.
-- `verifyInclusion(root, leaf, proof, index)` is a pure view: it recomputes the root
+- `verifyInclusion(root, leaf, proof, index)` is a read-only `view` function: it checks that the root is registered, recomputes the root
   from the leaf and the proof using the SHA-256 precompile and returns whether it
   matches the registered root. A reviewer can prove any single run belongs to the
   committed collection with 6 hashes, without downloading the other 63 records.
