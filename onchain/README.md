@@ -25,10 +25,12 @@ contracts/DigestRegistry.sol   contract
 contracts/MerkleRegistry.sol   per-run Merkle root registry + on-chain inclusion proofs
 test/DigestRegistry.ts         Hardhat + mocha tests (local simulated chain only)
 test/MerkleRegistry.ts         Merkle tests: rebuild tree in TS, verify all 64 proofs
+test/MerkleAppend.ts           multi-root append tests (v1 + semantic v2, 64 proofs each) + preview checks
 scripts/deploy-and-register.ts deploy, register the manifest digest, write the receipt
 scripts/deploy-registry.ts     deploy only
 scripts/register-digest.ts     register in an existing registry
 scripts/deploy-merkle-registry.ts  deploy MerkleRegistry + register the tree root
+scripts/register-merkle-root.ts    offline semantic package validator + calldata preview (no broadcast)
 scripts/gas-comparison.ts      deploy + register gas against the calldata anchor
 abi/DigestRegistry.json        ABI used by the Python verifier
 abi/MerkleRegistry.json        ABI used by the Merkle verifier
@@ -36,15 +38,17 @@ query_registry.py              read-only lookup against Sepolia
 verify_commitments.py          strict read-only check of the manifest commitments
 verify_merkle.py               strict read-only check of the Merkle commitments
 deployments/sepolia.json       DigestRegistry receipt
-deployments/sepolia-merkle.json  MerkleRegistry receipt
+deployments/sepolia-merkle.json    MerkleRegistry initial v1 receipt
+deployments/sepolia-merkle-v2.json MerkleRegistry semantic v2 append receipt
 ```
 
 ## Tests
 
 ```shell
 cd onchain
-npm install
-npx hardhat test
+npm ci
+npx hardhat compile
+npx hardhat --network hardhatMainnet test mocha
 npx hardhat run scripts/gas-comparison.ts
 ```
 
@@ -52,7 +56,11 @@ npx hardhat run scripts/gas-comparison.ts
 `../results/anchors/manifest_v1.anchor.json`, so the digest exercised by the tests is
 the same one already committed on Sepolia. `test/MerkleRegistry.ts` rebuilds the tree
 independently in TypeScript from `../merkle/tree_v1.json` and checks all 64 inclusion
-proofs on the simulated chain. The suite is 13 tests (6 DigestRegistry + 7 MerkleRegistry).
+proofs on the simulated chain. `test/MerkleAppend.ts` appends both the frozen v1 root
+and the published semantic v2 root to the same simulated `MerkleRegistry`, confirms v1
+preservation, verifies all 64 inclusion proofs for each root, and tests the offline
+semantic package validator. The full local suite is 30 tests (6 `DigestRegistry` +
+7 `MerkleRegistry` + 17 `MerkleAppend`).
 
 ## Merkle layer (per-run proofs)
 
@@ -126,7 +134,8 @@ untouched (append-only contract, no redeploy).
 - register tx `0xa5cb35da81d0186fa720c00780d9dbb02037c98b3d87e96ad06e9b7561031c3b`, block 12268537, gasUsed 685,360
 - paid fee 304,915,293,280 wei (below the authorized maximum 540,998,499,184 wei)
 - receipt `onchain/deployments/sepolia-merkle-v2.json`
-- read-only check: `final_reproduction/chain_checks_2026-12-04/verify_semantic_v2_registration.py` (30 checks, 64/64 on-chain proofs, v1 still present)
+- offline semantic package & 64-proof check: `python -B -m audit_ext.semantic check --root audit_ext/evidence/semantic_published_local_2026-12-04`
+- read-only on-chain queries: `rootExists`, `getRoot` and `verifyInclusion` on `MerkleRegistry` (`0x2ccc1d9914b14299ec6b5916e6951056fd47c20a`) via `abi/MerkleRegistry.json` and the 64 proofs under `audit_ext/evidence/semantic_published_local_2026-12-04/proofs/` (64/64 `eth_call` proofs valid; v1 root preserved)
 
 Execution note: the wallet sent this as an EIP-7702 type-4 smart-account batch. The
 outer transaction targets `0xdb9b1e94…7db3`; the authorized `registerRoot` call is

@@ -198,7 +198,7 @@ Read-only checks, requiring RPC connectivity but no private key:
 
 ## Public delivery
 
-The repository is public at [GitHub](https://github.com/msbd5017/group31-trade1-backtest); technical delivery commit `2dddd57` was pushed to `main` after credential-pattern checks of tracked history and selected new files. The inherited uncommitted interim presentation and local-only duplicate output packages were not included. These checks are not a guarantee that every possible sensitive string is absent.
+The repository is public at [GitHub](https://github.com/msbd5017/group31-trade1-backtest), published to `main` after credential-pattern checks of tracked files. The inherited uncommitted interim presentation and local-only duplicate output packages were not included. These checks are not a guarantee that every possible sensitive string is absent.
 
 Both existing Sepolia contracts now display **Source Code Verified — Exact Match**:
 
