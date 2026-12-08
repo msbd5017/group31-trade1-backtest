@@ -42,18 +42,48 @@ Historical output directories, receipts and the 16-file `records.CODE_FILES` fin
 
 ## Runtime
 
-This Windows workspace uses only `D:\VirtualEnvs\msbd5017\Scripts\python.exe`. Installed versions are recorded in evidence provenance. The core numerical baseline is Python 3.12.4, NumPy 1.26.4 and pandas 2.2.2; the audit extension also requires Pydantic 2 and web3. The existing virtual environment and `onchain/node_modules/` are reused. No system-Python or C-drive installation is required.
+The core numerical baseline is Python 3.12.4, NumPy 1.26.4 and pandas 2.2.2; the audit extension also requires Pydantic 2 and web3. Use Python 3.12 and Node.js 24. The existing author workspace continues to use `D:\VirtualEnvs\msbd5017\Scripts\python.exe` and its installed `onchain/node_modules/`; do not recreate or reinstall that frozen environment.
 
-From the repository root in PowerShell:
+### Fresh reviewer installation
+
+Clone the public repository, then run installation commands from its root:
+
+```sh
+git clone https://github.com/msbd5017/group31-trade1-backtest.git
+cd group31-trade1-backtest
+```
+
+Create a new isolated environment outside the checkout, using an unused destination. On Windows, the Python 3.12 launcher must already be installed; the example keeps the environment on drive D:
 
 ```powershell
-$py = 'D:\VirtualEnvs\msbd5017\Scripts\python.exe'
+py -3.12 -m venv D:\VirtualEnvs\msbd5017-review
+$py = 'D:\VirtualEnvs\msbd5017-review\Scripts\python.exe'
+& $py -m pip install --no-cache-dir -r requirements.txt 'pydantic==2.14.3'
+& $py -m pip check
+```
+
+On macOS/Linux with Python 3.12 installed:
+
+```sh
+python3.12 -m venv "$HOME/.venvs/msbd5017-review"
+PY="$HOME/.venvs/msbd5017-review/bin/python"
+"$PY" -m pip install --no-cache-dir -r requirements.txt 'pydantic==2.14.3'
+"$PY" -m pip check
+```
+
+`requirements.txt` pins NumPy and pandas and includes web3; Pydantic is installed explicitly because the historical requirements file does not list it. The Pydantic version above matches the recorded acceptance environment.
+
+### Offline smoke checks
+
+Keep `$py` set to the reviewer interpreter above (or `"$PY"` on macOS/Linux). From the repository root in PowerShell:
+
+```powershell
 & $py -B -m audit_ext.regression --suite core
 & $py -B merkle.py check
 & $py -B build_stop_loss_comparison.py --check
 ```
 
-Scratch defaults to the existing `D:\tmp` directory on Windows and the native temporary directory on POSIX. `MSBD5017_AUDIT_TMP` can name an existing, absolute, nonlinked directory outside the project; Windows scratch remains on drive D.
+Scratch defaults to `D:\tmp` on Windows and the native temporary directory on POSIX. Before running audits, ensure the scratch directory exists and is separate from the checkout (for example, `New-Item -ItemType Directory -Force D:\tmp | Out-Null`, or set `MSBD5017_AUDIT_TMP` to an existing empty directory outside the checkout).
 
 ## Offline audit and numerical replay
 
@@ -181,7 +211,7 @@ Sepolia chain ID: 11155111.
 | DigestRegistry | `0x139D8d14bFCFe5895cde818d0693bD946BaF3F0E` |
 | MerkleRegistry | `0x2ccc1d9914b14299ec6b5916e6951056fd47c20a` |
 
-The frozen v1 root is `10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5`. Both registries are ownerless, nonupgradeable and append-only. No redeployment or replacement of v1 is needed. Historical deployment procedures and receipts are documented in `onchain/README.md`; their broadcast scripts are not offline verification commands.
+The frozen v1 root is `10120357661d764684e5490ac63f47e5b870bc9b053b67b00e2ac5c7047b87b5`. Both registries are ownerless, nonupgradeable and append-only. No redeployment or replacement of v1 is needed. See [the independent deployment demonstration](onchain/README.md#independent-deployment-demonstration) for step-by-step deployment, registration and queries for both contracts on a local simulated chain, plus an optional new-Sepolia-deployment procedure that does not overwrite historical receipts. Deployment commands are not offline or read-only verification commands.
 
 Read-only checks, requiring RPC connectivity but no private key:
 

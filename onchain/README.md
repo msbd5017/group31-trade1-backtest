@@ -42,14 +42,15 @@ deployments/sepolia-merkle.json    MerkleRegistry initial v1 receipt
 deployments/sepolia-merkle-v2.json MerkleRegistry semantic v2 append receipt
 ```
 
-## Tests
+## Compile and test locally
+
+Use Node.js 24. From a fresh clone, install the locked Node dependencies, compile, and run the local simulated-chain tests:
 
 ```shell
 cd onchain
 npm ci
-npx hardhat compile
-npx hardhat --network hardhatMainnet test mocha
-npx hardhat run scripts/gas-comparison.ts
+npx --no-install hardhat compile
+npx --no-install hardhat --network hardhatMainnet test mocha --no-compile
 ```
 
 `test/DigestRegistry.ts` reads `../results/manifest_v1.sha256` and
@@ -60,7 +61,42 @@ proofs on the simulated chain. `test/MerkleAppend.ts` appends both the frozen v1
 and the published semantic v2 root to the same simulated `MerkleRegistry`, confirms v1
 preservation, verifies all 64 inclusion proofs for each root, and tests the offline
 semantic package validator. The full local suite is 30 tests (6 `DigestRegistry` +
-7 `MerkleRegistry` + 17 `MerkleAppend`).
+7 `MerkleRegistry` + 17 `MerkleAppend`). The published semantic package under
+`audit_ext/evidence/semantic_published_local_2026-12-04/` must remain present.
+
+## Independent deployment demonstration
+
+After compilation, remain in `onchain/` and start one local simulated-chain console session (no Sepolia RPC, private key or funds required; historical receipts are untouched):
+
+```shell
+npx --no-install hardhat console --network hardhatMainnet --no-compile --history ""
+```
+
+Inside the console, load the published inputs, deploy both contracts, register the manifest digest and Merkle root, and query inclusion:
+
+```javascript
+var { ethers } = await network.create();
+if ((await ethers.provider.getNetwork()).chainId !== 31337n) throw Error("Unexpected chain");
+var fs = await import("node:fs");
+var digest = "0x" + fs.readFileSync("../results/manifest_v1.sha256", "utf8").trim();
+var tree = JSON.parse(fs.readFileSync("../merkle/tree_v1.json", "utf8"));
+var root = "0x" + tree.root;
+
+var d = await ethers.deployContract("DigestRegistry");
+await d.waitForDeployment();
+await (await d.register(digest, "msbd5017.manifest.v1")).wait();
+
+var m = await ethers.deployContract("MerkleRegistry");
+await m.waitForDeployment();
+await (await m.registerRoot(root, tree.leaf_count, tree.label)).wait();
+
+await d.exists(digest);
+await m.rootExists(root);
+var proof = JSON.parse(fs.readFileSync("../merkle/proofs/" + tree.leaves[0].run_id + ".proof.json", "utf8"));
+await m.verifyInclusion(root, "0x" + proof.leaf, proof.proof.map(h => "0x" + h), proof.index);
+```
+
+All three boolean checks return `true`; exit with `.exit` to discard temporary simulated-chain state. For an optional live Sepolia deployment (unnecessary for grading the existing verified contracts), set `SEPOLIA_RPC_URL` and a dedicated testnet `SEPOLIA_PRIVATE_KEY` in the runtime environment, launch `npx --no-install hardhat console --network sepolia --no-compile --history ""`, check `chainId === 11155111n`, and run the deployment/registration calls without overwriting `deployments/sepolia*.json`.
 
 ## Merkle layer (per-run proofs)
 
